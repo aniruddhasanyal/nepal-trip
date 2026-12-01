@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fffaf3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Nepal Trip · Dec 19 – Jan 5 · Mindmap</title>
+<style>
+:root{--bg:#f6f3ee;--ink:#22272b;--mut:#6b7280;--card:#fff;--line:#d9d3c7;--acc:#b5532a;--r:12px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--line);background:#fffaf3}
+header h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.2px}
+header .sub{color:var(--mut);font-size:13px}
+header .sp{flex:1}
+.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.net{font-size:12px;padding:3px 9px;border-radius:999px;background:#e7f4ea;color:#2e7d32}
+.net.off{background:#fdecea;color:#b3261e}
+main{display:flex;height:calc(100% - 56px)}
+#treeWrap{flex:1 1 50%;overflow:auto;position:relative}
+#tree{position:relative;display:flex;align-items:center;gap:30px;padding:24px 16px 40px;min-width:max-content}
+#wires{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.node{cursor:pointer;user-select:none;border-radius:var(--r);background:var(--card);border:1.5px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.05);transition:.15s}
+.node:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.08)}
+.root{position:sticky;top:35vh;align-self:flex-start;z-index:2;padding:16px 18px;background:#2f3a3f;color:#fff;border:0;text-align:center;width:150px}
+.root b{font-size:16px;display:block}
+.root span{font-size:12px;opacity:.8}
+.groups{display:flex;flex-direction:column;gap:18px}
+.group{display:flex;align-items:center;gap:30px}
+.phase{padding:10px 12px;width:165px;color:#fff;border:0}
+.phase b{display:block;font-size:14.5px}
+.phase span{font-size:12px;opacity:.9}
+.phase .tog{float:right;margin-left:8px;opacity:.85}
+.days{display:flex;flex-direction:column;gap:7px}
+.days.hide{display:none}
+.day{padding:6px 12px;display:grid;grid-template-columns:48px 1fr;column-gap:8px;align-items:center;width:285px}
+.day .dt{font-weight:700;font-size:12.5px;min-width:46px;color:var(--mut)}
+.day .tt{flex:1;font-size:13.5px}
+.day .al{grid-column:2;justify-self:start;margin-top:2px;font-size:11px;padding:1px 7px;border-radius:999px;background:#f1ede5;color:#555;white-space:nowrap}
+.day.sel{border-color:var(--acc);box-shadow:0 0 0 3px rgba(181,83,42,.18)}
+.tool{padding:7px 12px;min-width:220px;font-size:13.5px}
+#panel{flex:1 1 48%;border-left:1px solid var(--line);background:#fffdf9;overflow:auto;display:flex;flex-direction:column}
+#panel .close{display:none}
+.ph{padding:16px 20px 6px}
+.ph .kicker{font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut)}
+.ph h2{margin:2px 0 6px;font-size:21px;line-height:1.25}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{font-size:12px;background:#f1ede5;border-radius:999px;padding:3px 9px}
+.chip.night{background:#283a52;color:#fff}
+#map{height:340px;margin:8px 20px;border-radius:var(--r);border:1px solid var(--line);flex:0 0 auto}
+.maptools{display:flex;gap:6px;flex-wrap:wrap;margin:0 20px;font-size:12px;color:var(--mut);align-items:center}
+.maptools select{font:inherit;font-size:12px;padding:3px 6px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.sec{padding:8px 20px}
+.sec h3{font-size:14px;margin:10px 0 6px;text-transform:uppercase;letter-spacing:.5px;color:#7a5133}
+.sec ul{margin:0;padding-left:18px}
+.sec li{margin:3px 0}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:4px 20px}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:4px}
+table.wx{border-collapse:collapse;width:100%;font-size:13px;margin:4px 0 10px}
+table.wx th,table.wx td{border-bottom:1px solid #eee6da;padding:5px 6px;text-align:left;vertical-align:top}
+table.wx th{font-size:11.5px;color:var(--mut);font-weight:600;text-transform:uppercase}
+.wxplace{font-weight:700}
+.small{font-size:12px;color:var(--mut)}
+.warn{background:#fff4e5;border:1px solid #f3d7a8;border-radius:10px;padding:8px 10px;font-size:13px;margin:6px 0}
+.links a{color:var(--acc);margin-right:10px;font-size:13px}
+.mm{position:relative;overflow:hidden;background:#efe9dc;touch-action:none;cursor:grab}
+.mm.drag{cursor:grabbing}
+.mm .tl{position:absolute;left:0;top:0}
+.mm .tl img{position:absolute;width:256px;height:256px;user-select:none;-webkit-user-drag:none}
+.mm svg{position:absolute;left:0;top:0}
+.mm .zb{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:4px;z-index:3}
+.mm .zb button{width:30px;height:30px;border-radius:7px;border:1px solid #bbb;background:#fff;font-size:16px;cursor:pointer}
+.mm .attr{position:absolute;right:0;bottom:0;font-size:10px;background:rgba(255,255,255,.75);padding:1px 5px;z-index:3}
+.mm .attr a{color:#444}
+.mm .stat{position:absolute;left:8px;bottom:6px;font-size:11px;background:rgba(255,255,255,.85);padding:2px 7px;border-radius:6px;z-index:3}
+.mm text{font:600 11px system-ui,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.mm.tiles .base{display:none}
+.altchart text{font-size:10px;fill:#555}
+.mbar,.mnav,.swipehint{display:none}
+details.blk>summary{list-style:none;cursor:pointer;font-size:14px;margin:12px 0 6px;text-transform:uppercase;letter-spacing:.5px;color:#7a5133;font-weight:700}
+details.blk>summary::-webkit-details-marker{display:none}
+details.blk>summary:after{content:" ▾";font-size:12px}
+details.blk:not([open])>summary:after{content:" ▸"}
+@media (max-width:900px){
+ html,body{font-size:16px}
+ body{padding-bottom:env(safe-area-inset-bottom)}
+ header{position:sticky;top:0;z-index:20;padding:8px 12px;gap:8px}
+ header h1{font-size:16px;flex:1 1 100%}
+ header .sub{font-size:12px}
+ #expandAll{display:none}
+ #offlineBtn{padding:7px 12px}
+ main{display:block;height:auto}
+ #treeWrap{height:auto;overflow:visible}
+ #wires{display:none}
+ #tree{display:block;min-width:0;padding:12px 12px 90px}
+ .root{position:static;width:auto;text-align:left;padding:14px 16px;margin-bottom:12px;display:flex;flex-direction:column}
+ .root b{font-size:17px}
+ .root:after{content:"Tap for overview map & altitude chart ›";font-size:12px;opacity:.75;margin-top:4px}
+ .groups{gap:14px}
+ .group{display:block}
+ .phase{width:auto;position:sticky;top:var(--hh,92px);z-index:5;padding:11px 14px;border-radius:10px;margin-bottom:8px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+ .phase .tog{font-size:18px;line-height:1}
+ .days{gap:8px}
+ .day,.tool{width:auto;padding:11px 14px;min-height:52px;border-radius:12px}
+ .day .dt{font-size:13px}
+ .day .tt{font-size:15px;font-weight:500}
+ .day .al{font-size:12px}
+ .day:after{content:"›";grid-column:3;grid-row:1/3;font-size:22px;color:#b8ad9c}
+ .day{grid-template-columns:52px 1fr 14px}
+ .node:hover{transform:none}
+ .today{outline:3px solid #f0b429;outline-offset:1px}
+ #panel{position:fixed;inset:0;z-index:50;display:none;border:0;overscroll-behavior:contain}
+ #panel.open{display:flex}
+ #panel .mbar{display:flex;position:sticky;top:0;z-index:30;align-items:center;gap:6px;background:#fffaf3;border-bottom:1px solid var(--line);padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top))}
+ #panel .mbar #mtitle{flex:1;font-size:13px;color:var(--mut);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #panel .mbar button{min-width:44px;height:40px;font-size:15px}
+ .ph{padding:12px 16px 4px}
+ .ph h2{font-size:20px}
+ .ph .links .pn{display:none}
+ #map{height:44vh;min-height:260px;margin:8px 12px}
+ .mm .zb button{width:40px;height:40px;font-size:20px}
+ .maptools,.legend{margin-left:14px;margin-right:14px}
+ .sec{padding:4px 14px 90px}
+ .sec li{margin:6px 0}
+ .mnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(255,250,243,.96);border-top:1px solid var(--line)}
+ .mnav button{flex:1;height:46px;font-size:14px;border-radius:12px}
+ .swipehint{display:block}
+ table.wx thead,table.wx tr.hd{display:none}
+ table.wx,table.wx tbody,table.wx tr,table.wx td{display:block;width:100%}
+ table.wx tr{border:1px solid #eee6da;border-radius:10px;padding:8px 10px;margin:8px 0;background:#fff}
+ table.wx td{border:0;padding:3px 0}
+ table.wx td[data-l]:before{content:attr(data-l);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--mut)}
+ table.wx td.wxplace{font-size:15px}
+}
+
+/* ---------- dark theme ---------- */
+[data-theme="dark"]{--bg:#14181b;--ink:#e6e2da;--mut:#9aa3ad;--card:#20272c;--line:#353e45;--acc:#e8835a;color-scheme:dark}
+[data-theme="dark"] header,[data-theme="dark"] #panel .mbar{background:#1a1f23}
+[data-theme="dark"] #panel{background:#181d20}
+[data-theme="dark"] .btn,[data-theme="dark"] .maptools select{background:#20272c;color:var(--ink)}
+[data-theme="dark"] .btn.pri{background:#c4643c;border-color:#c4643c;color:#fff}
+[data-theme="dark"] .net{background:#1f3a26;color:#8fd19e}
+[data-theme="dark"] .net.off{background:#43211f;color:#f2a29b}
+[data-theme="dark"] .node{box-shadow:none}
+[data-theme="dark"] .root{background:#2b3a42;box-shadow:0 0 0 1px #3d4c55}
+[data-theme="dark"] .phase{filter:brightness(.88) saturate(.9)}
+[data-theme="dark"] .day .al,[data-theme="dark"] .chip{background:#2b3339;color:#cfc9bf}
+[data-theme="dark"] .chip.night{background:#34507a;color:#fff}
+[data-theme="dark"] .day.sel{box-shadow:0 0 0 3px rgba(232,131,90,.28)}
+[data-theme="dark"] .day:after{color:#5d666d}
+[data-theme="dark"] .sec h3,[data-theme="dark"] details.blk>summary{color:#e3a77c}
+[data-theme="dark"] table.wx th,[data-theme="dark"] table.wx td{border-bottom-color:#2c3439}
+[data-theme="dark"] .warn{background:#3a2c17;border-color:#6b5025;color:#f1dcc0}
+[data-theme="dark"] .mm{background:#1c2226}
+[data-theme="dark"] .mm .tl img{filter:brightness(.7) saturate(.8) contrast(1.05)}
+[data-theme="dark"] .mm .zb button{background:#20272c;color:var(--ink);border-color:#45505a}
+[data-theme="dark"] .mm .attr,[data-theme="dark"] .mm .stat{background:rgba(20,24,27,.82);color:#c7cdd3}
+[data-theme="dark"] .mm .attr a{color:#c7cdd3}
+[data-theme="dark"] .mm text{stroke:#14181b}
+[data-theme="dark"] .altchart text{fill:#aab2ba}
+[data-theme="dark"] .altchart line{stroke:#2c3439}
+[data-theme="dark"] .altchart circle{fill:#20272c;stroke:#e8835a}
+[data-theme="dark"] .altchart path{stroke:#e8835a}
+[data-theme="dark"] code{color:#e3a77c}
+@media (max-width:900px){
+ [data-theme="dark"] table.wx tr{background:#20272c;border-color:#353e45}
+ [data-theme="dark"] .mnav{background:rgba(26,31,35,.96)}
+ [data-theme="dark"] .today{outline-color:#d9a326}
+}
+
+/* ---------- journal ---------- */
+.sec a,.small a{color:var(--acc)}
+.jb{grid-column:2;display:flex;gap:8px;font-size:11px;color:var(--mut);margin-top:2px}
+.jsec{padding-top:0;padding-bottom:0!important}
+.jsub{font-weight:700;font-size:13px;margin:12px 0 6px;color:var(--ink)}
+.jcard{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;background:var(--card);font-size:14px}
+.jrow{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.jact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.pre{white-space:pre-wrap;margin-top:4px}
+.lnk{background:none;border:0;padding:4px 2px;color:var(--acc);font:inherit;font-size:13px;cursor:pointer}
+.lnk.danger{color:#c62828;font-weight:700}
+.bst{font-size:11px;padding:1px 8px;border-radius:999px;background:#eee;color:#555;white-space:nowrap}
+.bst-booked{background:#e3f0fb;color:#1d5a8e}.bst-paid{background:#e4f4e6;color:#2e7d32}.bst-planned{background:#fff2d9;color:#8a5a00}.bst-cancelled{background:#f5e1e1;color:#a33;text-decoration:line-through}
+.chip.stay{background:#e4f4e6;color:#245f28}
+.jform{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;background:var(--card);display:flex;flex-direction:column;gap:8px}
+.jform label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:3px}
+.jform input,.jform select,.jform textarea{font:inherit;font-size:15px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
+.mthumb{position:relative;aspect-ratio:1;border:0;padding:0;border-radius:8px;overflow:hidden;background:#ddd;cursor:pointer;font-size:28px}
+.mthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.mthumb .play{position:absolute;inset:auto 6px 6px auto;font-style:normal;font-size:12px;background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:2px 7px}
+#lb{position:fixed;inset:0;z-index:100;background:#0b0d0f;color:#eee;display:none;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
+#lb.open{display:flex}
+#lb .lbtop{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:8px}
+#lb .lbmedia{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;margin:8px 0}
+#lb .lbmedia img,#lb .lbmedia video{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+#lb .lbbar{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:6px}
+#lb .btn{background:#2a3036;color:#eee;border-color:#444;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+#lb .cap{flex:1;max-width:520px;font:inherit;padding:9px 12px;border-radius:10px;border:1px solid #444;background:#1c2126;color:#eee}
+[data-theme="dark"] .bst{background:#2b3339;color:#cfc9bf}
+[data-theme="dark"] .bst-booked{background:#1d3550;color:#9cc7ef}[data-theme="dark"] .bst-paid{background:#1f3a26;color:#8fd19e}[data-theme="dark"] .bst-planned{background:#3d3018;color:#f0c879}[data-theme="dark"] .bst-cancelled{background:#43211f;color:#f2a29b}
+[data-theme="dark"] .chip.stay{background:#1f3a26;color:#a5dcb0}
+[data-theme="dark"] .mthumb{background:#2b3339}
+[data-theme="dark"] .lnk.danger{color:#ff8a80}
+@media (max-width:900px){.jb{grid-column:2} .jsec{padding-bottom:0!important}}
+
+/* ---------- search ---------- */
+@media (min-width:901px) and (max-width:1680px){header .sub{display:none}}
+#q::-webkit-search-cancel-button{display:none}
+.sbox{flex:1 1 240px;max-width:440px;position:relative;display:flex;margin-left:auto}
+#q{flex:1;font:inherit;font-size:15px;padding:8px 34px 8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-width:0}
+#q:focus{outline:2px solid var(--acc);outline-offset:0}
+#qx{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--mut);font-size:14px;cursor:pointer;padding:6px}
+#sres{display:none;position:fixed;z-index:60;left:50%;transform:translateX(-50%);top:var(--hh,60px);width:min(720px,96vw);max-height:72vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:8px}
+#sres.open{display:block}
+.schips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;position:sticky;top:-8px;background:var(--card);z-index:1}
+.chipb{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;white-space:nowrap;cursor:pointer}
+.chipb.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.sgrp{margin:4px 0 10px}.sgh{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#7a5133;margin:6px 4px}
+.shit{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;padding:8px 8px;border-radius:8px;cursor:pointer}
+.shit:hover,.shit:focus{background:var(--bg)}
+mark{background:#ffe08a;color:inherit;border-radius:3px;padding:0 1px}
+.flash{animation:flash 2.2s ease}
+@keyframes flash{0%,40%{background:#ffe08a;box-shadow:0 0 0 4px #ffe08a}100%{}}
+.poi{border-bottom:1px solid var(--line);padding:7px 0}.poi:last-child{border-bottom:0}
+[data-theme="dark"] mark{background:#8a6d1d;color:#fff}
+[data-theme="dark"] .sgh{color:#e3a77c}
+[data-theme="dark"] #sres{box-shadow:0 10px 30px rgba(0,0,0,.5)}
+@keyframes flashd{0%,40%{background:#5a4815}100%{}}
+[data-theme="dark"] .flash{animation:flashd 2.2s ease}
+@media (max-width:900px){.sbox{order:5;flex:1 1 100%;max-width:none;margin-left:0} #sres{top:var(--hh,120px);width:100vw;max-height:calc(100vh - var(--hh,120px));border-radius:0 0 14px 14px}}
+/* ---------- passphrase ---------- */
+.ppform input{font:inherit;font-size:15px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.ppform{margin-top:8px}.kc{font-family:ui-monospace,Menlo,monospace;letter-spacing:1px;color:var(--acc)}
+/* ---------- summary ---------- */
+.opt{display:inline-flex;align-items:center;gap:6px;margin:6px 14px 6px 0;font-size:14px}
+.opt.col{display:flex;flex-direction:column;align-items:stretch;font-size:12px;color:var(--mut);margin-right:0}
+.opt input[type=text],.opt.col input,.opt select{font:inherit;font-size:15px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.opt input[type=checkbox]{width:18px;height:18px}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+/* ---------- drive ---------- */
+.gdchip{border:0;cursor:pointer;background:#e3f0fb;color:#1d5a8e;font:inherit;font-size:12px}
+[data-theme="dark"] .gdchip{background:#1d3550;color:#9cc7ef}
+/* ---------- tickets ---------- */
+.tkts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tkt{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:4px 8px 4px 4px;font:inherit;font-size:12px;cursor:pointer;max-width:100%}
+.tkt img{width:38px;height:38px;object-fit:cover;border-radius:5px}
+.tkt .pdf{width:38px;height:38px;border-radius:5px;background:#c62828;color:#fff;font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center}
+.tkt.add{padding:6px 10px;color:var(--acc);border-style:dashed}
+.tkt .tn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:170px}
+.tcard{padding:10px 12px}
+#dv{position:fixed;inset:0;z-index:100;background:#0b0d0f;color:#eee;display:none;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
+#dv.open{display:flex}
+#dv .lbtop{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:8px}
+#dv .lbmedia{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;margin:8px 0;background:#fff;border-radius:8px}
+#dv .lbmedia img{max-width:100%;max-height:100%;object-fit:contain}
+#dv .lbmedia iframe{width:100%;height:100%;border:0;border-radius:8px}
+#dv .pdfbig{font-size:64px;text-align:center;color:#333}#dv .pdfbig div{font-size:15px}
+#dv .lbbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+#dv .btn{background:#2a3036;color:#eee;border-color:#444;text-decoration:none;min-height:42px;display:inline-flex;align-items:center}
+/* ---------- links ---------- */
+.lcard{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px;margin:8px 0;background:var(--card)}
+.lcard a{color:inherit;text-decoration:none}
+.lthumb{position:relative;flex:0 0 96px;height:60px;border-radius:8px;overflow:hidden;background:var(--lc);display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff}
+.lthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lthumb img+span{position:relative;font-size:16px;background:rgba(0,0,0,.55);border-radius:99px;padding:2px 7px}
+.lbody{min-width:0;flex:1}.lbody b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ---------- expenses ---------- */
+.extot{color:var(--acc)}
+.exrow{padding:6px 10px}
+.exrow .small .lnk{font-size:12px;padding:0 2px}
+.bar{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;gap:8px;align-items:center;margin:5px 0;font-size:13px}
+.bar .bl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt{height:12px;background:#efe9dc;border-radius:999px;overflow:hidden}
+.bf{height:100%;background:var(--acc);border-radius:999px}
+.bar .bv{font-variant-numeric:tabular-nums;min-width:70px;text-align:right}
+.budget .bt{height:16px;margin:8px 0 4px}
+.g3{display:flex;flex-wrap:wrap;gap:14px}
+.sec input[type=number]{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+[data-theme="dark"] .bt{background:#2b3339}
+@media print{header .btn,.maptools,#map{display:none}}
+</style>
+<script>(function(){var m="auto";try{m=JSON.parse(localStorage.getItem("nepal26.theme"))||"auto"}catch(e){}var d=m==="dark"||(m==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"})();</script>
+</head>
+<body>
+<header>
+  <h1>Nepal: Mustang + Annapurna Base Camp</h1>
+  <span class="sub">19 Dec 2026 – 5 Jan 2027 · 18 days <span id="countdown"></span></span>
+  <div class="sbox"><input id="q" type="text" inputmode="search" placeholder="Search plan, places, restaurants, notes, tickets, expenses…" autocomplete="off" enterkeyhint="search"><button id="qx" aria-label="Clear search">✕</button></div>
+  <span id="net" class="net">online</span>
+  <button id="gdChip" class="net gdchip" hidden></button>
+  <button class="btn" id="themeBtn" title="Switch theme: Auto (follows your device), Dark or Light">Theme: Auto</button>
+  <button class="btn" id="expandAll">Collapse all</button>
+  <button class="btn pri" id="offlineBtn" title="Fetch routes and weather for every day and store them in this browser">Save for offline</button>
+</header>
+<div id="sres"></div>
+<main>
+  <div id="treeWrap"><div id="tree"><svg id="wires"></svg></div></div>
+  <aside id="panel"><div class="mbar"><button class="btn" id="closePanel">‹ Plan</button><span id="mtitle"></span><button class="btn" id="mSync" hidden title="Google Drive sync">☁</button><button class="btn" id="mTop" title="Back to top">↑</button></div><div id="pbody"></div><div class="mnav"><button class="btn" id="mPrev">‹ Prev day</button><button class="btn pri" id="mNext">Next day ›</button></div></aside>
+</main>
+<script>
+// ---------- PLACES (approximate coordinates; trail points are best estimates) ----------
+const PL = {
+  blr:{n:"Bengaluru (KIA)",lat:13.1986,lon:77.7066,e:915},
+  gkpA:{n:"Gorakhpur Airport",lat:26.7397,lon:83.4497,e:80},
+  gkp:{n:"Gorakhpur",lat:26.7606,lon:83.3732,e:84},
+  pharenda:{n:"Pharenda",lat:27.1007,lon:83.2718,e:95,minor:1},
+  nautanwa:{n:"Nautanwa",lat:27.4300,lon:83.4200,e:100,minor:1},
+  sun:{n:"Sunauli / Belahiya border",lat:27.4687,lon:83.4458,e:105},
+  btw:{n:"Butwal",lat:27.7006,lon:83.4483,e:150,minor:1},
+  tansen:{n:"Tansen",lat:27.8673,lon:83.5467,e:1350,minor:1},
+  waling:{n:"Waling",lat:27.9850,lon:83.7700,e:750,minor:1},
+  syangja:{n:"Syangja",lat:28.0960,lon:83.8730,e:900,minor:1},
+  pkr:{n:"Pokhara (Lakeside)",lat:28.2096,lon:83.9586,e:822},
+  naudanda:{n:"Naudanda",lat:28.2570,lon:83.8640,e:1400,minor:1},
+  kusma:{n:"Kusma",lat:28.2216,lon:83.6850,e:900,minor:1},
+  baglung:{n:"Baglung",lat:28.2719,lon:83.5898,e:980,minor:1},
+  beni:{n:"Beni",lat:28.3486,lon:83.5669,e:830,minor:1},
+  tatopani:{n:"Tatopani",lat:28.4870,lon:83.6510,e:1190,minor:1},
+  ghasa:{n:"Ghasa",lat:28.5950,lon:83.6440,e:2010,minor:1},
+  kalopani:{n:"Kalopani",lat:28.6480,lon:83.6180,e:2530,minor:1},
+  tukuche:{n:"Tukuche",lat:28.7100,lon:83.6480,e:2590,minor:1},
+  marpha:{n:"Marpha",lat:28.7556,lon:83.6862,e:2670},
+  jom:{n:"Jomsom",lat:28.7804,lon:83.7230,e:2720},
+  ekle:{n:"Eklebhatti",lat:28.8160,lon:83.7620,e:2740,minor:1},
+  kag:{n:"Kagbeni",lat:28.8384,lon:83.7836,e:2810},
+  jhar:{n:"Jharkot",lat:28.8186,lon:83.8536,e:3550},
+  mukt:{n:"Muktinath",lat:28.8167,lon:83.8717,e:3710},
+  lumle:{n:"Lumle",lat:28.2960,lon:83.8200,e:1600,minor:1},
+  nayapul:{n:"Nayapul",lat:28.3005,lon:83.7930,e:1070,minor:1},
+  kimche:{n:"Kimche",lat:28.3550,lon:83.8020,e:1640,minor:1},
+  ghandruk:{n:"Ghandruk",lat:28.3770,lon:83.8060,e:1940},
+  kimrong:{n:"Kimrong Khola",lat:28.3900,lon:83.8300,e:1780,minor:1},
+  komrong:{n:"Komrong Danda",lat:28.4030,lon:83.8330,e:2654,minor:1},
+  chh:{n:"Chhomrong",lat:28.4160,lon:83.8180,e:2170},
+  bridge:{n:"Chhomrong Khola bridge",lat:28.4235,lon:83.8215,e:1860,minor:1},
+  lsin:{n:"Lower Sinuwa",lat:28.4300,lon:83.8230,e:2340},
+  usin:{n:"Upper Sinuwa",lat:28.4370,lon:83.8270,e:2360,minor:1},
+  bamboo:{n:"Bamboo",lat:28.4500,lon:83.8330,e:2310},
+  dovan:{n:"Dovan",lat:28.4600,lon:83.8380,e:2600,minor:1},
+  him:{n:"Himalaya",lat:28.4720,lon:83.8450,e:2920},
+  hinku:{n:"Hinku Cave",lat:28.4790,lon:83.8490,e:3170,minor:1},
+  deur:{n:"Deurali",lat:28.4870,lon:83.8540,e:3230},
+  mbc:{n:"Machhapuchhre Base Camp",lat:28.5040,lon:83.8700,e:3700},
+  abc:{n:"Annapurna Base Camp",lat:28.5310,lon:83.8780,e:4130},
+  jhinu:{n:"Jhinu Danda",lat:28.4010,lon:83.8190,e:1780},
+  samrung:{n:"Samrung (jeep point)",lat:28.3920,lon:83.8130,e:1600,minor:1},
+  siwai:{n:"Siwai",lat:28.3520,lon:83.8150,e:1300,minor:1},
+  pkrA:{n:"Pokhara Intl Airport",lat:28.1880,lon:84.0190,e:800},
+  ktmA:{n:"Kathmandu Airport (TIA)",lat:27.6966,lon:85.3591,e:1338},
+  pashu:{n:"Pashupatinath",lat:27.7105,lon:85.3487,e:1310},
+  boudha:{n:"Boudhanath",lat:27.7215,lon:85.3620,e:1320},
+  thamel:{n:"Thamel",lat:27.7154,lon:85.3123,e:1340}
+};
+
+// ---------- TYPICAL LATE-DEC / EARLY-JAN CONDITIONS (approximate, not measured) ----------
+const CLIM = {
+  blr:{hi:27,lo:16,w:"10–15",note:"Dry, pleasant."},
+  gkp:{hi:22,lo:9,w:"3–8",note:"Calm; dense morning fog is common and delays flights."},
+  sun:{hi:22,lo:9,w:"3–8",note:"Foggy mornings in the Terai; clears by late morning."},
+  pkr:{hi:20,lo:7,w:"5–10",note:"Clear mornings with mountain views; light afternoon breeze."},
+  jom:{hi:10,lo:-4,w:"25–45 (gusts)",note:"Calm early; strong dusty valley wind from about 10–11 am to sunset."},
+  kag:{hi:9,lo:-6,w:"25–45 (gusts)",note:"Same afternoon wind as Jomsom; bitter after dark."},
+  mukt:{hi:4,lo:-11,w:"20–40",note:"Clear and dry; possible snow; icy water at the spouts."},
+  marpha:{hi:10,lo:-4,w:"20–35",note:"A little more sheltered than Jomsom; frosty nights."},
+  ghandruk:{hi:13,lo:2,w:"5–15",note:"Clear, crisp mornings; frost possible."},
+  chh:{hi:12,lo:1,w:"5–15",note:"Sunny days; cold once the sun drops behind the ridge."},
+  lsin:{hi:11,lo:0,w:"5–10",note:"Forest-shaded; damp and cool."},
+  bamboo:{hi:10,lo:0,w:"5–10",note:"Deep valley, little sun in winter; feels colder than the number."},
+  him:{hi:7,lo:-4,w:"10–20",note:"Snow patches likely; icy trail in the mornings."},
+  mbc:{hi:3,lo:-10,w:"10–25",note:"Often snow-covered; clouds tend to build after midday."},
+  abc:{hi:0,lo:-15,w:"15–35",note:"Wind chill can feel like -20 to -25°C at night and sunrise."},
+  jhinu:{hi:15,lo:4,w:"5–10",note:"Mild; good for the hot springs."},
+  ktm:{hi:19,lo:2,w:"5–10",note:"Hazy or foggy mornings; sunny afternoons; cold nights."}
+};
+// map place → climate key
+const CK = {gkp:"gkp",gkpA:"gkp",sun:"sun",pkr:"pkr",pkrA:"pkr",jom:"jom",kag:"kag",jhar:"mukt",mukt:"mukt",marpha:"marpha",ghandruk:"ghandruk",chh:"chh",lsin:"lsin",bamboo:"bamboo",him:"him",deur:"him",mbc:"mbc",abc:"abc",jhinu:"jhinu",thamel:"ktm",ktmA:"ktm",blr:"blr"};
+
+// ---------- PHASES ----------
+const PHASES = [
+  {id:"p1",name:"Getting there",sub:"Dec 19–20",col:"#6c7a89"},
+  {id:"p2",name:"Lower Mustang loop",sub:"Dec 21–24",col:"#c0763a"},
+  {id:"p3",name:"Pokhara buffer",sub:"Dec 25",col:"#3d8b8b"},
+  {id:"p4",name:"Annapurna Base Camp trek",sub:"Dec 26 – Jan 3",col:"#4a7c3f"},
+  {id:"p5",name:"Kathmandu & home",sub:"Jan 4–5",col:"#7a4f9a"}
+];
+
+// seg modes: flight | car | foot
+const DAYS = [
+{id:"d19",ph:"p1",date:"2026-12-19",title:"Bengaluru → Gorakhpur",night:"Gorakhpur",nightKey:"gkp",
+ segs:[{m:"flight",p:["blr","gkpA"]},{m:"car",p:["gkpA","gkp"]}],
+ stats:{time:"About 2.5–3 h direct flight (longer with a connection)",dist:"About 1,650 km by air",alt:"84 m"},
+ wx:["gkp"],
+ expect:["Travel day. Gorakhpur is flat, dusty and busy, and in late December it is often foggy.","Dense winter fog regularly delays or diverts evening flights into Gorakhpur, so pick an early-day flight if you can."],
+ explore:["Gorakhnath Temple: the big temple complex. Go in the evening for the aarti.","Ramgarh Tal lakefront promenade (Nauka Vihar) for an easy evening walk.","Gita Press (Geeta Vatika area), if you're interested in the old printing house.","Sort out a reliable early cab for the morning, and get Nepali rupees or keep ₹ cash ready."],
+ tips:["Carry your passport or Voter ID (Election card). You need it at the border, for permits and for domestic flights in Nepal.","Get to bed early. You leave about 6 am tomorrow to reach Pokhara before dark."]},
+{id:"d20",ph:"p1",date:"2026-12-20",title:"Gorakhpur → Sunauli → Pokhara",night:"Pokhara",nightKey:"pkr",
+ segs:[{m:"car",p:["gkp","pharenda","nautanwa","sun"]},{m:"car",p:["sun","btw","tansen","waling","syangja","pkr"]}],
+ stats:{time:"About 2.5–3 h to the border, plus about 7–9 h Sunauli → Pokhara (Siddhartha Highway); 10–12 h door to door",dist:"About 95 km + about 180 km",alt:"84 m → 822 m"},
+ wx:["sun","pkr"],
+ expect:["A full travel day. Indian vehicles generally stop at the border, so plan to cross on foot at Sunauli/Belahiya and take a Nepali shared cab or jeep onward from Bhairahawa.","The Siddhartha Highway past Butwal is a winding hill road with good views but slow traffic. Fog in the Terai early on, then hills."],
+ explore:["Border: there's no visa for Indians, but immigration may still note your ID. Buy a Nepali SIM (NTC or Ncell) at the border or in Pokhara.","Tea and lunch stops at Butwal, Tansen bypass or Waling.","Evening: a short walk along Lakeside to Phewa Lake if you still have energy."],
+ tips:["Money: NPR is pegged at about 1.6 NPR per ₹1. Post-2016 ₹200/₹500 notes are now permitted up to ₹25,000 per person, but small shops still prefer NPR.","Leave the border by about 10–11 am so you reach Pokhara before dark (sunset about 5:15 pm)."]},
+{id:"d21",ph:"p2",date:"2026-12-21",title:"Pokhara → Jomsom (shared jeep)",night:"Jomsom",nightKey:"jom",
+ segs:[{m:"car",p:["pkr","naudanda","kusma","baglung","beni","tatopani","ghasa","kalopani","tukuche","marpha","jom"]}],
+ stats:{time:"About 7–9 h (often more if there are road works or slides)",dist:"About 160–170 km by road",alt:"822 m → 2,720 m (+1,900 m)"},
+ wx:["pkr","jom"],
+ expect:["A long, bumpy ride. The highway is paved to Beni, and much of the Beni–Jomsom stretch has been blacktopped recently, but expect rough and dusty sections, especially through the gorge.","You drive up the Kali Gandaki gorge, one of the deepest in the world, between Dhaulagiri (8,167 m) and Annapurna I/Nilgiri.","The landscape turns from green subtropical to dry, wind-swept trans-Himalayan as you pass Ghasa and Tukuche."],
+ explore:["En route: Rupse Chhahara waterfall (near Dana), the Tatopani hot spring area, and Kalopani/Lete viewpoints of Dhaulagiri and Nilgiri.","In Jomsom: an evening walk along the stone-paved main street and across the Kali Gandaki bridge, and the Mustang Eco Museum if it's open."],
+ tips:["Get a seat on the right-hand side going north for most of the mountain views.","Take it easy tonight. 2,720 m is a meaningful jump in altitude, so drink plenty of water and avoid alcohol.","Book the jeep a day ahead from the Pokhara jeep counters (Baglung bus park area or through your hotel)."]},
+{id:"d22",ph:"p2",date:"2026-12-22",title:"Jomsom → Kagbeni",night:"Kagbeni",nightKey:"kag",
+ segs:[{m:"car",p:["jom","ekle","kag"]}],
+ stats:{time:"About 30–45 min by jeep, or a 3–3.5 h walk along the riverbed",dist:"About 12 km",alt:"2,720 m → 2,810 m"},
+ wx:["kag"],
+ expect:["A short, relaxed day that also helps you acclimatise. Kagbeni is a medieval fortress village of mud-brick houses, narrow tunnels and green barley fields at the gateway to Upper Mustang.","If you walk: go in the morning, before the wind picks up (usually from 10–11 am). The riverbed walk via Eklebhatti is flat and spectacular."],
+ explore:["Kag Chode Thupten Samphel Ling monastery (15th century): ask for the prayer hall and the rooftop view.","The old village lanes and covered passages, and the guardian clay effigies (male and female protectors) at the village edges.","The confluence of the Kali Gandaki and Jhong Khola: pilgrims do ancestral rites here, and you can look for shaligram (ammonite fossil) stones.","The Upper Mustang checkpost at the north end of the village: you can look, but going beyond it needs a costly restricted-area permit."],
+ tips:["The afternoon wind is fierce and dusty, so bring a buff, sunglasses and a windproof layer.","Small cafés (including the well-known \"Yac Donalds\") are good for a warm afternoon break."]},
+{id:"d23",ph:"p2",date:"2026-12-23",title:"Kagbeni → Jharkot → Muktinath → down to Marpha / Jomsom",night:"Marpha or Jomsom",nightKey:"marpha",alt2:"jom",
+ segs:[{m:"car",p:["kag","jhar","mukt"]},{m:"car",p:["mukt","kag","ekle","jom","marpha"]}],
+ stats:{time:"About 45 min up by 4WD, 2–3 h at Muktinath, about 1.5–2 h down to Marpha",dist:"About 20 km up, about 32 km down to Marpha",alt:"2,810 → 3,710 m (temple about 3,800 m) → 2,670 m"},
+ wx:["mukt","marpha","jom"],
+ expect:["Muktinath is sacred to both Hindus (Mukti Kshetra, one of the 108 Divya Desams) and Buddhists (Chumig Gyatsa).","Go early: it's clear and calm before about 10 am, and windy and cold later. The last stretch to the temple is a stair climb at about 3,800 m, so walk slowly.","This high day visit followed by a descent is great acclimatisation for ABC next week."],
+ explore:["Jharkot: the crumbling hilltop fort, Sakya gompa and the Tibetan medicine (amchi) centre. 30–45 min is enough.","Muktinath temple: the 108 bull-head spouts (Muktidhara) and the two holy kunds. The water is near freezing in December, so a dip is optional and brief.","Jwala Mai: a natural gas flame burning beside spring water, inside a small Buddhist shrine.","Marpha (if you stay there): whitewashed, stone-paved Thakali village, apple orchards, Marpha apple brandy, and the hilltop Paldor gompa."],
+ tips:["Bring a towel and dry clothes if you'll bathe under the spouts, and change quickly.","Marpha is calmer and prettier for the night. Jomsom is more practical if you have an early jeep booked.","Book tomorrow's shared jeep to Pokhara tonight: counters are in Jomsom, and Marpha lodges can phone for you."]},
+{id:"d24",ph:"p2",date:"2026-12-24",title:"Marpha / Jomsom → Pokhara (shared jeep)",night:"Pokhara",nightKey:"pkr",
+ segs:[{m:"car",p:["marpha","tukuche","kalopani","ghasa","tatopani","beni","baglung","kusma","naudanda","pkr"]}],
+ stats:{time:"About 7–9 h",dist:"About 160 km",alt:"2,670 m → 822 m"},
+ wx:["marpha","pkr"],
+ expect:["The same scenic but bumpy road back. Leave early (about 7 am) to reach Pokhara in daylight.","Christmas Eve on Lakeside: restaurants and cafés usually have a festive atmosphere."],
+ explore:["A lunch stop at Tatopani or Beni, a photo stop at Rupse waterfall, and the Dhaulagiri views at Ghasa and Lete.","Evening: a Lakeside stroll and dinner."],
+ tips:["If you plan to rent trekking gear in Pokhara, start shortlisting shops tonight."]},
+{id:"d25",ph:"p3",date:"2026-12-25",title:"Buffer / rest day in Pokhara",night:"Pokhara",nightKey:"pkr",
+ segs:[], stats:{time:"Rest day",dist:"-",alt:"822 m"}, wx:["pkr"],
+ focus:"pkr",
+ expect:["A critical prep day before 8 days on the trail. If the Mustang road caused a delay, this day absorbs it.","Christmas Day: most shops and permit offices should be open in Nepal, but confirm timings."],
+ explore:["Permits: get the ACAP (NPR 1,000 for SAARC nationals, tax included) online at epermit.ntnc.org.np or at the Nepal Tourism Board office (Damside). Ask there whether a licensed guide is mandatory for you.","Gear check and rental on Lakeside: a -15°C sleeping bag, a down jacket, microspikes (snow and ice between Deurali and ABC), and trekking poles.","Withdraw all the cash you need for the trek (ATMs are unreliable or absent above Chhomrong).","Optional light outings: a Phewa Lake boat ride to Tal Barahi temple, or a sunset at the World Peace Pagoda."],
+ tips:["Pack light: aim for 8–10 kg if you carry it yourself. Leave Mustang dust-covered clothes with your Pokhara hotel.","Have an early dinner and get an early night. The jeep to Ghandruk leaves in the morning."]},
+{id:"d26",ph:"p4",date:"2026-12-26",title:"Pokhara → Ghandruk (jeep)",night:"Ghandruk",nightKey:"ghandruk",
+ segs:[{m:"car",p:["pkr","naudanda","lumle","nayapul","kimche","ghandruk"]}],
+ stats:{time:"About 2.5–3.5 h by jeep",dist:"About 50 km",alt:"822 m → 1,940 m"},
+ wx:["ghandruk"],
+ expect:["Ghandruk is a large, well-kept Gurung village on a ridge facing Annapurna South, Hiunchuli and Machhapuchhre (Fishtail).","An easy afternoon for settling in and testing your gear."],
+ explore:["Gurung Museum and the old stone-slate quarter of the village.","Ghandruk viewpoint at sunset; also go back at sunrise the next morning.","Annapurna Conservation Area (ACAP) office and information centre.","Try dal bhat, Gurung bread, and the local millet drink if you'd like to."],
+ tips:["Register and show your permit at checkposts as asked. Keep it handy, not buried in your pack."]},
+{id:"d27",ph:"p4",date:"2026-12-27",title:"Ghandruk → Chhomrong",night:"Chhomrong",nightKey:"chh",
+ segs:[{m:"foot",p:["ghandruk","kimrong","komrong","chh"]}],
+ stats:{time:"About 4–5 h",dist:"About 9 km",alt:"1,940 → 1,780 (Kimrong Khola) → 2,654 (Komrong Danda) → 2,170 m"},
+ wx:["chh"],
+ expect:["Down to the Kimrong Khola, a steady climb to the Komrong Danda pass, then down to Chhomrong.","Chhomrong is the last big village, with sweeping views of Annapurna South and Machhapuchhre. There's a bakery, and hot showers are usually available."],
+ explore:["Komrong Danda viewpoint: a tea break with mountain views.","Chhomrong village: bakery, checkpost, and sunset on Annapurna South."],
+ tips:["From here on, lodges usually don't serve meat, out of respect for the sacred Machhapuchhre.","Tomorrow starts with the famous stone staircase down to the Chhomrong Khola."]},
+{id:"d28",ph:"p4",date:"2026-12-28",title:"Chhomrong → Lower Sinuwa",night:"Lower Sinuwa",nightKey:"lsin",
+ segs:[{m:"foot",p:["chh","bridge","lsin"]}],
+ stats:{time:"About 3–4 h",dist:"About 4 km",alt:"2,170 → 1,860 (bridge) → 2,340 m"},
+ wx:["lsin"],
+ expect:["A short day: about 2,000+ stone steps down to the suspension bridge, then a steep climb to Sinuwa.","You enter the Modi Khola valley. Forest begins, and there are fewer villages from here."],
+ explore:["Chhomrong Khola suspension bridge.","A relaxed afternoon in Sinuwa: rest your knees, dry your clothes, and enjoy the views back to Chhomrong."],
+ tips:["A good day to check for blisters and to sort out layers for the colder days ahead."]},
+{id:"d29",ph:"p4",date:"2026-12-29",title:"Lower Sinuwa → Bamboo → Dovan → Himalaya",night:"Himalaya",nightKey:"him",
+ segs:[{m:"foot",p:["lsin","usin","bamboo","dovan","him"]}],
+ stats:{time:"About 6–7 h",dist:"About 10 km",alt:"2,340 → 2,310 (Bamboo) → 2,600 (Dovan) → 2,920 m"},
+ wx:["bamboo","him"],
+ expect:["A long forest day through bamboo, rhododendron and oak along the roaring Modi Khola.","The valley is deep, so winter sun is limited and the trail can be icy in shaded spots."],
+ explore:["Watch for grey langur monkeys in the bamboo forest.","Waterfalls and small shrines near Dovan (a Machhapuchhre/Panchakanya shrine)."],
+ tips:["Start by 7:30 am. Lodges at Himalaya are few, so arrive early to secure beds, especially with year-end crowds.","Wear microspikes on icy shaded slabs."]},
+{id:"d30",ph:"p4",date:"2026-12-30",title:"Himalaya → Deurali → Machhapuchhre Base Camp",night:"MBC",nightKey:"mbc",
+ segs:[{m:"foot",p:["him","hinku","deur","mbc"]}],
+ stats:{time:"About 5–6 h",dist:"About 7 km",alt:"2,920 → 3,230 (Deurali) → 3,700 m"},
+ wx:["him","mbc"],
+ expect:["The valley opens out above Deurali into the Annapurna Sanctuary. Expect snow cover in late December.","Avalanche-prone stretch: the section between Hinku Cave/Deurali and MBC can have avalanche risk after heavy snowfall. Cross early in the morning and follow the lodge owners' and checkpost advice."],
+ explore:["Hinku Cave (an overhanging rock shelter).","MBC sunset: Machhapuchhre towers right above you, with Gangapurna and Annapurna III to the east."],
+ tips:["Altitude: 3,700 m. Walk slowly, drink 3–4 L of water a day, and watch for headache, nausea or poor sleep (signs of AMS). If symptoms get worse, go down.","Clouds often roll in after midday, so start early to cross the valley in clear weather."]},
+{id:"d31",ph:"p4",date:"2026-12-31",title:"MBC → Annapurna Base Camp",night:"ABC (New Year's Eve)",nightKey:"abc",
+ segs:[{m:"foot",p:["mbc","abc"]}],
+ stats:{time:"About 2–3 h",dist:"About 4 km",alt:"3,700 → 4,130 m"},
+ wx:["abc"],
+ expect:["A short but slow climb onto the Sanctuary basin. ABC sits inside a 360° amphitheatre of Annapurna I (8,091 m), Annapurna South, Hiunchuli, Gangapurna, Tent Peak and Machhapuchhre.","New Year's Eve at 4,130 m: it will be very cold (-10 to -15°C, colder with wind chill), and lodges may be packed. Bunk space can run short in peak season."],
+ explore:["The moraine edge viewpoint above the South Annapurna Glacier.","Memorial chortens and prayer flags (including the memorial to mountaineer Anatoli Boukreev).","Sunset alpenglow on Annapurna I and South: stay for it, then head straight indoors."],
+ tips:["Sleep in thermals inside your -15°C bag. Put warm water in your bottle and keep batteries and your phone in the bag.","Skip alcohol at this altitude, even for New Year's Eve."]},
+{id:"j01",ph:"p4",date:"2027-01-01",title:"ABC sunrise → MBC → Deurali → Bamboo",night:"Bamboo",nightKey:"bamboo",
+ segs:[{m:"foot",p:["abc","mbc","deur","hinku","him","dovan","bamboo"]}],
+ stats:{time:"About 6–7 h after sunrise",dist:"About 15 km",alt:"4,130 → 2,310 m (-1,800 m)"},
+ wx:["abc","bamboo"],
+ expect:["First sunrise of 2027 at ABC (about 6:45–7:00 am): the peaks turn gold one by one. Be outside about 20 min before.","A long, knee-heavy descent. Snow and ice above Deurali in the morning, then forest."],
+ explore:["Sunrise from the moraine edge.","A second look at MBC with Machhapuchhre in morning light."],
+ tips:["Use trekking poles and microspikes on the icy upper section.","Have breakfast after the sunrise but leave by about 8:30 am to clear the avalanche-prone section before midday."]},
+{id:"j02",ph:"p4",date:"2027-01-02",title:"Bamboo → Sinuwa → Chhomrong → Jhinu",night:"Jhinu",nightKey:"jhinu",
+ segs:[{m:"foot",p:["bamboo","usin","lsin","bridge","chh","jhinu"]}],
+ stats:{time:"About 6–7 h plus the hot springs",dist:"About 10 km",alt:"2,310 → 1,860 → 2,170 → 1,780 m"},
+ wx:["chh","jhinu"],
+ expect:["The legendary climb back up the Chhomrong stairs, then a steep drop to Jhinu Danda.","The reward: natural hot spring pools by the Modi Khola, about 20–30 min below the Jhinu lodges."],
+ explore:["Jhinu hot springs: go in the late afternoon. There's a small entry fee; bring a towel and flip-flops."],
+ tips:["Keep a headlamp for the walk back up from the springs. It gets dark by about 5:30 pm."]},
+{id:"j03",ph:"p4",date:"2027-01-03",title:"Jhinu / Samrung → Pokhara (jeep)",night:"Pokhara",nightKey:"pkr",
+ segs:[{m:"foot",p:["jhinu","samrung"]},{m:"car",p:["samrung","siwai","nayapul","lumle","naudanda","pkr"]}],
+ stats:{time:"About 30–60 min walk + about 3–4 h jeep",dist:"About 2 km walk + about 55 km road",alt:"1,780 → 822 m"},
+ wx:["jhinu","pkr"],
+ expect:["The trek is done. A bumpy jeep ride along the Modi Khola via Siwai and Nayapul back to Pokhara."],
+ explore:["Celebrate on Lakeside, have a massage, return rented gear and do laundry."],
+ tips:["Reconfirm tomorrow's Pokhara → Kathmandu flight and check the morning weather."]},
+{id:"j04",ph:"p5",date:"2027-01-04",title:"Pokhara → Kathmandu flight; Pashupatinath, Boudhanath, Thamel",night:"Kathmandu",nightKey:"thamel",
+ segs:[{m:"car",p:["pkr","pkrA"]},{m:"flight",p:["pkrA","ktmA"]},{m:"car",p:["ktmA","pashu","boudha","thamel"]}],
+ stats:{time:"About 25–30 min flight; city sights about 5–6 h",dist:"About 145 km by air",alt:"822 → 1,340 m"},
+ wx:["pkr","thamel"],
+ expect:["Domestic flights are usually most reliable in the morning. Delays for fog or haze are common in January, so keep the day flexible.","Pashupatinath sits right next to the airport, and Boudhanath is about 10 min further. Thamel is the backpacker hub for food and shopping."],
+ explore:["Pashupatinath: the main temple (Hindus only), the Bagmati ghats and cremation platforms, sadhus, and the evening aarti (about 6 pm) if you stay late.","Boudhanath: one of the largest stupas in the world. Walk the clockwise kora at dusk with butter lamps, and try a rooftop café.","Thamel: souvenirs (thangkas, singing bowls, pashmina), dinner, and maybe Garden of Dreams if time allows."],
+ tips:["Dress modestly at Pashupatinath and don't photograph cremations up close.","Kathmandu air quality can be poor in winter, so keep a mask handy."]},
+{id:"j05",ph:"p5",date:"2027-01-05",title:"Kathmandu → Bengaluru",night:"Home",nightKey:"blr",
+ segs:[{m:"car",p:["thamel","ktmA"]},{m:"flight",p:["ktmA","blr"]}],
+ stats:{time:"Direct or via Delhi; reach TIA 3 h before departure",dist:"About 2,100 km",alt:"1,340 → 915 m"},
+ wx:["thamel","blr"],
+ expect:["Allow plenty of time: Kathmandu traffic plus TIA check-in and security queues can be slow."],
+ explore:["Early morning, if time allows: Kathmandu Durbar Square or Swayambhunath (Monkey Temple) at sunrise."],
+ tips:["Spend or change your NPR before security. Indian ₹ notes above ₹100 should be post-2016 series and within the ₹25,000 limit."]}
+];
+
+const PEAKS = [
+  {n:"Annapurna I",e:8091,lat:28.5961,lon:83.8203},
+  {n:"Annapurna South",e:7219,lat:28.5181,lon:83.8062},
+  {n:"Hiunchuli",e:6441,lat:28.5070,lon:83.8350},
+  {n:"Machhapuchhre",e:6993,lat:28.4950,lon:83.9490},
+  {n:"Gangapurna",e:7455,lat:28.6060,lon:83.9640},
+  {n:"Dhaulagiri I",e:8167,lat:28.6967,lon:83.4930},
+  {n:"Nilgiri N",e:7061,lat:28.6950,lon:83.7600},
+  {n:"Manaslu",e:8163,lat:28.5497,lon:84.5597},
+  {n:"Everest",e:8849,lat:27.9881,lon:86.9250}
+];
+// approximate river lines
+const RIVERS = [
+  ["kag","jom","marpha","tukuche","kalopani","ghasa","tatopani","beni",[28.29,83.60],"kusma"],
+  ["abc","mbc","deur","hinku","him","dovan","bamboo","usin","bridge",[28.405,83.823],"siwai","nayapul",[28.27,83.74],"kusma"],
+  ["kag",[28.85,83.82],[28.84,83.86]]
+];
+const PHEWA = [[28.2185,83.9200],[28.2240,83.9380],[28.2150,83.9550],[28.2040,83.9570],[28.1990,83.9440],[28.2050,83.9300],[28.2120,83.9180]];
+// approximate Nepal outline (lat, lon)
+const NEPAL = [[28.83,80.06],[29.20,80.28],[29.75,80.24],[30.02,80.55],[30.25,80.99],[30.05,81.25],[30.42,81.55],[30.35,82.10],[30.05,82.55],[29.65,83.00],[29.20,83.55],[29.33,83.90],[29.25,84.20],[28.88,84.30],[28.70,84.70],[28.58,85.10],[28.33,85.40],[28.15,85.90],[27.95,86.05],[28.10,86.60],[27.98,86.90],[27.90,87.50],[27.85,88.10],[27.30,88.18],[26.80,88.02],[26.40,88.10],[26.38,87.30],[26.42,86.70],[26.60,86.00],[26.85,85.60],[26.80,85.20],[27.00,84.65],[27.36,84.10],[27.45,83.45],[27.35,83.30],[27.50,82.75],[27.75,82.00],[28.05,81.60],[28.35,81.20],[28.65,80.60],[28.83,80.06]];
+
+</script>
+<script>
+(function(){
+"use strict";
+// ---------------- storage (localStorage with in-memory fallback) ----------------
+const MEM={};
+const store={
+  get(k){try{const v=localStorage.getItem("nepal26."+k);return v?JSON.parse(v):(MEM[k]||null)}catch(e){return MEM[k]||null}},
+  set(k,v){MEM[k]=v;try{localStorage.setItem("nepal26."+k,JSON.stringify(v))}catch(e){}}
+};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const online=()=>navigator.onLine!==false;
+const fmtDate=(iso,opt)=>new Date(iso+"T12:00:00").toLocaleDateString("en-GB",opt||{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);if(m<1)return"just now";if(m<60)return m+" min ago";const h=Math.round(m/60);if(h<48)return h+" h ago";return Math.round(h/24)+" days ago"};
+
+// ---------------- tiny slippy map engine (no external libs) ----------------
+const TILES={
+  topo:{n:"Terrain (OpenTopoMap)",url:"https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",s:"abc",max:17,attr:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM · © OpenTopoMap (CC-BY-SA)'},
+  voy:{n:"Roads (CARTO Voyager)",url:"https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",s:"abcd",max:18,attr:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © CARTO'},
+  osm:{n:"OpenStreetMap standard",url:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",s:"",max:18,attr:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'},
+  none:{n:"Offline vector only",attr:"Built-in vector sketch (approximate)"}
+};
+function px(lat,lon,z){const s=256*Math.pow(2,z);const sin=Math.sin(lat*Math.PI/180);return[(lon+180)/360*s,(0.5-Math.log((1+sin)/(1-sin))/(4*Math.PI))*s]}
+function unpx(x,y,z){const s=256*Math.pow(2,z);const n=Math.PI-2*Math.PI*y/s;return[180/Math.PI*Math.atan(0.5*(Math.exp(n)-Math.exp(-n))),x/s*360-180]}
+
+const DARKMAP={"#f7f2e6":"#1f292d","#9b8b6e":"#6f6656","#7fb2d9":"#3d77a5","#9cc7e8":"#2b5a7e","#fff":"#1b2024","#eee":"#2a3238","#22272b":"#e6e2da","#777":"#8a939b","#556":"#aab4be","#445":"#c3ccd4","#222":"#e6e2da","#d8cfbd":"#262e33","#2e7d32":"#5cbf60","#5b5bd6":"#9696f5","#d2452b":"#ff7152"};
+class MiniMap{
+  constructor(el){
+    this.el=el;el.innerHTML="";el.classList.add("mm");
+    this.tl=document.createElement("div");this.tl.className="tl";el.appendChild(this.tl);
+    this.svg=document.createElementNS("http://www.w3.org/2000/svg","svg");el.appendChild(this.svg);
+    const zb=document.createElement("div");zb.className="zb";
+    zb.innerHTML='<button title="Zoom in">+</button><button title="Zoom out">−</button><button title="Fit route" style="font-size:12px">⤢</button>';
+    el.appendChild(zb);
+    const [bi,bo,bf]=zb.querySelectorAll("button");
+    bi.onclick=()=>this.zoomAt(1);bo.onclick=()=>this.zoomAt(-1);bf.onclick=()=>this.refit();
+    this.attr=document.createElement("div");this.attr.className="attr";el.appendChild(this.attr);
+    this.st=document.createElement("div");this.st.className="stat";el.appendChild(this.st);
+    this.imgs=new Map();this.vec=[];this.z=7;this.c=[28.3,84];
+    this.layer=store.get("layer")||(online()?"topo":"none");
+    this.bindEvents();this.setStatus("");
+    if(window.ResizeObserver)new ResizeObserver(()=>this.render()).observe(el);
+  }
+  maxZ(){const L=TILES[this.layer];return L&&L.max?L.max:15}
+  setLayer(k){this.layer=k;store.set("layer",k);this.tl.innerHTML="";this.imgs.clear();this.el.classList.remove("tiles");this.render()}
+  setStatus(t){this.st.textContent=t;this.st.style.display=t?"":"none"}
+  bindEvents(){
+    const P=new Map();let last=null,pinch0=null;
+    this.el.addEventListener("pointerdown",e=>{if(e.target.closest(".zb,.attr"))return;this.el.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);this.el.classList.add("drag");last=[e.clientX,e.clientY];if(P.size===2){const a=[...P.values()];pinch0=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}});
+    this.el.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,[e.clientX,e.clientY]);
+      if(P.size===2&&pinch0){const a=[...P.values()];const d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(d/pinch0>1.5){this.zoomAt(1);pinch0=d}else if(d/pinch0<0.67){this.zoomAt(-1);pinch0=d}return}
+      const dx=e.clientX-last[0],dy=e.clientY-last[1];last=[e.clientX,e.clientY];this.pan(dx,dy)});
+    const up=e=>{P.delete(e.pointerId);if(P.size<2)pinch0=null;if(!P.size)this.el.classList.remove("drag");else last=[...P.values()][0]};
+    this.el.addEventListener("pointerup",up);this.el.addEventListener("pointercancel",up);
+    let wt=0;this.el.addEventListener("wheel",e=>{e.preventDefault();const n=Date.now();if(n-wt<220)return;wt=n;const r=this.el.getBoundingClientRect();this.zoomAt(e.deltaY<0?1:-1,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+    this.el.addEventListener("dblclick",e=>{const r=this.el.getBoundingClientRect();this.zoomAt(1,e.clientX-r.left,e.clientY-r.top)});
+  }
+  pan(dx,dy){const[cx,cy]=px(this.c[0],this.c[1],this.z);this.c=unpx(cx-dx,cy-dy,this.z);this.render()}
+  zoomAt(dz,sx,sy){const w=this.el.clientWidth,h=this.el.clientHeight;if(sx==null){sx=w/2;sy=h/2}
+    const nz=Math.max(3,Math.min(this.maxZ(),this.z+dz));if(nz===this.z)return;
+    const[cx,cy]=px(this.c[0],this.c[1],this.z);const ll=unpx(cx-w/2+sx,cy-h/2+sy,this.z);
+    const[nx,ny]=px(ll[0],ll[1],nz);this.c=unpx(nx-sx+w/2,ny-sy+h/2,nz);this.z=nz;this.render()}
+  fit(lls,pad){this.lastFit=[lls,pad];const w=this.el.clientWidth||500,h=this.el.clientHeight||340;pad=pad==null?50:pad;
+    if(!lls.length)return;if(lls.length===1){this.c=lls[0];this.z=Math.min(13,this.maxZ());this.render();return}
+    for(let z=Math.min(12,this.maxZ());z>=3;z--){let x0=1e12,y0=1e12,x1=-1e12,y1=-1e12;
+      for(const p of lls){const[x,y]=px(p[0],p[1],z);x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}
+      if(x1-x0<=w-2*pad&&y1-y0<=h-2*pad||z===3){this.z=z;this.c=unpx((x0+x1)/2,(y0+y1)/2,z);break}}
+    this.render()}
+  refit(){if(this.lastFit)this.fit(...this.lastFit)}
+  render(){
+    const w=this.el.clientWidth,h=this.el.clientHeight;if(!w||!h)return;
+    const z=this.z;const[cx,cy]=px(this.c[0],this.c[1],z);const ox=cx-w/2,oy=cy-h/2;
+    const L=TILES[this.layer];const keep=new Set();let any=false;
+    if(L&&L.url&&online()){const n=Math.pow(2,z);
+      for(let ty=Math.floor(oy/256);ty<=Math.floor((oy+h)/256);ty++){if(ty<0||ty>=n)continue;
+        for(let tx=Math.floor(ox/256);tx<=Math.floor((ox+w)/256);tx++){const wx=((tx%n)+n)%n;const key=z+"/"+tx+"/"+ty;keep.add(key);
+          let img=this.imgs.get(key);
+          if(!img){img=new Image();img.alt="";img.draggable=false;
+            img.onload=()=>{this.el.classList.add("tiles");this.setStatus("")};img.onerror=()=>{img.style.visibility="hidden";if(!this.el.classList.contains("tiles"))this.setStatus("Background map unavailable: showing built-in offline sketch")};
+            const s=L.s?L.s[(wx+ty)%L.s.length]:"";img.src=L.url.replace("{s}",s).replace("{z}",z).replace("{x}",wx).replace("{y}",ty);
+            this.tl.appendChild(img);this.imgs.set(key,img)}
+          if(img.complete&&img.naturalWidth)any=true;
+          img.style.left=(tx*256-ox)+"px";img.style.top=(ty*256-oy)+"px"}}}
+    for(const[k,img]of this.imgs)if(!keep.has(k)){img.remove();this.imgs.delete(k)}
+    if(!keep.size||(!any&&![...keep].some(k=>!this.imgs.get(k).complete)))this.el.classList.remove("tiles");
+    this.attr.innerHTML=L?L.attr:"";
+    this.svg.setAttribute("width",w);this.svg.setAttribute("height",h);
+    const P=(lat,lon)=>{const[x,y]=px(lat,lon,z);return[(x-ox).toFixed(1),(y-oy).toFixed(1)]};
+    let s="";
+    // graticule (base)
+    const step=z<6?5:z<9?1:z<11?0.25:0.05;const[la0,lo0]=unpx(ox,oy+h,z),[la1,lo1]=unpx(ox+w,oy,z);
+    let g="";for(let a=Math.ceil(lo0/step)*step;a<=lo1;a+=step){const p=P(0,a)[0];g+=`M${p},0V${h}`}
+    for(let a=Math.ceil(la0/step)*step;a<=la1;a+=step){const p=P(a,0)[1];g+=`M0,${p}H${w}`}
+    s+=`<path class="base" d="${g}" stroke="#d8cfbd" stroke-width="0.7" fill="none"/>`;
+    for(const v of this.vec.concat(this.extra||[])){
+      const cls=v.base?' class="base"':"";
+      if(v.t==="poly"||v.t==="line"){const d=v.pts.map((p,i)=>(i?"L":"M")+P(p[0],p[1]).join(",")).join("")+(v.t==="poly"?"Z":"");
+        s+=`<path${cls} d="${d}" fill="${v.fill||"none"}" stroke="${v.stroke||"#333"}" stroke-width="${v.w||2}" ${v.dash?`stroke-dasharray="${v.dash}"`:""} stroke-linecap="round" stroke-linejoin="round" opacity="${v.op||1}"/>`}
+      else if(v.t==="pt"){const[x,y]=P(v.ll[0],v.ll[1]);if(v.minZ&&z<v.minZ)continue;
+        s+=`<circle${cls} cx="${x}" cy="${y}" r="${v.r||5}" fill="${v.fill||"#fff"}" stroke="${v.stroke||"#333"}" stroke-width="2"/>`;
+        if(v.label)s+=`<text${cls} x="${+x+8}" y="${+y+4}" fill="${v.tc||"#222"}">${esc(v.label)}</text>`}
+      else if(v.t==="peak"){if(z<(v.minZ||7))continue;const[x,y]=P(v.ll[0],v.ll[1]);
+        s+=`<path${cls} d="M${x},${+y-7}L${+x+6},${+y+4}L${+x-6},${+y+4}Z" fill="#fff" stroke="#556" stroke-width="1.5"/><text${cls} x="${+x+8}" y="${+y+4}" fill="#445" style="font-weight:500">${esc(v.label)}</text>`}
+    }
+    if(document.documentElement.dataset.theme==="dark")s=s.replace(/"(#[0-9a-fA-F]{3,6})"/g,(m,c)=>'"'+(DARKMAP[c.toLowerCase()]||c)+'"');
+    this.svg.innerHTML=s;
+  }
+}
+
+// ---------------- routing (live OSRM when online, cached, fallback to waypoints) ----------------
+const ll=k=>[PL[k].lat,PL[k].lon];
+const hav=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r;const x=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+const plen=pts=>pts.reduce((s,p,i)=>i?s+hav(pts[i-1],p):0,0);
+function segFallback(seg){return{pts:seg.p.map(ll),approx:true,km:plen(seg.p.map(ll))}}
+async function fetchJSON(url,ms){const ac=new AbortController();const t=setTimeout(()=>ac.abort(),ms||15000);try{const r=await fetch(url,{signal:ac.signal});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}finally{clearTimeout(t)}}
+async function getRoute(dayId,i,seg,allowNet){
+  if(seg.m==="flight")return{pts:seg.p.map(ll),flight:true,km:plen(seg.p.map(ll))};
+  const key="route."+dayId+"."+i;const c=store.get(key);if(c)return c;
+  if(!allowNet||!online())return segFallback(seg);
+  const prof=seg.m==="foot"?"routed-foot/route/v1/foot":"routed-car/route/v1/driving";
+  const coords=seg.p.map(k=>PL[k].lon+","+PL[k].lat).join(";");
+  try{const j=await fetchJSON(`https://routing.openstreetmap.de/${prof}/${coords}?overview=full&geometries=geojson`,15000);
+    if(!j.routes||!j.routes.length)throw new Error("no route");const r=j.routes[0];
+    let pts=r.geometry.coordinates.map(c=>[+c[1].toFixed(5),+c[0].toFixed(5)]);
+    const km=r.distance/1000,wp=plen(seg.p.map(ll));
+    if(km>Math.max(wp*2.6,wp+15))throw new Error("routing detour; using waypoints");
+    if(pts.length>600){const st=Math.ceil(pts.length/600);pts=pts.filter((p,k)=>k%st===0||k===pts.length-1)}
+    const out={pts,km,h:r.duration/3600,t:Date.now(),live:true};store.set(key,out);return out}
+  catch(e){const f=segFallback(seg);f.err=String(e.message||e);return f}
+}
+
+// ---------------- weather (Open-Meteo, cached) ----------------
+const WMO=c=>c==null?"":c===0?"Clear":c<=3?"Partly cloudy":c<=48?"Fog":c<=57?"Drizzle":c<=67?"Rain":c<=77?"Snow":c<=82?"Showers":c<=86?"Snow showers":"Thunderstorm";
+const daysUntil=iso=>Math.round((new Date(iso+"T00:00:00+05:45")-Date.now())/864e5);
+function lastYear(iso){const d=new Date(iso+"T12:00:00Z");d.setUTCFullYear(d.getUTCFullYear()-1);return d.toISOString().slice(0,10)}
+const DAILY="temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max,precipitation_sum,snowfall_sum,weather_code";
+const q=k=>`latitude=${PL[k].lat}&longitude=${PL[k].lon}&elevation=${PL[k].e}&timezone=Asia%2FKathmandu`;
+async function wxForecast(k,date,net){const key="fc."+k+"."+date;const c=store.get(key);
+  if(daysUntil(date)>15)return{na:true,from:new Date(new Date(date).getTime()-15*864e5).toISOString().slice(0,10),cached:c};
+  if(net&&online()&&(!c||Date.now()-c.t>3*3600e3)){try{const j=await fetchJSON(`https://api.open-meteo.com/v1/forecast?${q(k)}&daily=${DAILY}&start_date=${date}&end_date=${date}`);
+    const d=j.daily;const o={hi:d.temperature_2m_max[0],lo:d.temperature_2m_min[0],w:d.wind_speed_10m_max[0],g:d.wind_gusts_10m_max[0],p:d.precipitation_sum[0],sn:d.snowfall_sum[0],code:d.weather_code[0],t:Date.now()};store.set(key,o);return o}catch(e){if(c)return c;return{err:String(e.message||e)}}}
+  return c||{err:online()?"not fetched":"offline"}}
+async function wxLast(k,date,net){const d0=lastYear(date);const key="ly."+k+"."+d0;const c=store.get(key);if(c)return c;
+  if(!net||!online())return{err:"offline"};
+  try{const j=await fetchJSON(`https://archive-api.open-meteo.com/v1/archive?${q(k)}&daily=${DAILY}&start_date=${d0}&end_date=${d0}`);const d=j.daily;
+    const o={d:d0,hi:d.temperature_2m_max[0],lo:d.temperature_2m_min[0],w:d.wind_speed_10m_max[0],g:d.wind_gusts_10m_max[0],p:d.precipitation_sum[0],sn:d.snowfall_sum[0],code:d.weather_code[0],t:Date.now()};store.set(key,o);return o}catch(e){return{err:String(e.message||e)}}}
+async function wxNow(k,net){const key="now."+k;const c=store.get(key);
+  if(net&&online()&&(!c||Date.now()-c.t>30*60e3)){try{const j=await fetchJSON(`https://api.open-meteo.com/v1/forecast?${q(k)}&current=temperature_2m,apparent_temperature,wind_speed_10m,wind_gusts_10m,weather_code`);const d=j.current;
+    const o={tc:d.temperature_2m,fl:d.apparent_temperature,w:d.wind_speed_10m,g:d.wind_gusts_10m,code:d.weather_code,t:Date.now()};store.set(key,o);return o}catch(e){if(c)return c;return{err:String(e.message||e)}}}
+  return c||{err:"offline"}}
+const n0=v=>v==null?"–":Math.round(v);
+
+// ---------------- mindmap ----------------
+const TOOLS=[{id:"overview",t:"🗺️  Trip overview, map & altitude"},{id:"tickets",t:"🎫  Tickets & boarding passes"},{id:"journal",t:"🏨  Bookings & journal (backup)"},{id:"expenses",t:"💰  Expenses & budget"},{id:"summary",t:"📤  Trip summary (shareable)"},{id:"sync",t:"🔄  Sync & Google Drive storage · 🔒 passphrase"},{id:"essentials",t:"🪪  Permits, money & safety"},{id:"packing",t:"🎒  Winter packing list"},{id:"offline",t:"📶  Offline use & data sources"}];
+const collapsed=new Set();let selected=null;
+function nightAlt(d){const p=PL[d.nightKey];return p?p.e.toLocaleString("en-IN")+" m":""}
+function buildTree(){
+  const tree=$("#tree");tree.querySelectorAll(".root,.groups").forEach(n=>n.remove());
+  const root=document.createElement("div");root.className="node root";root.dataset.go="overview";
+  root.innerHTML="<b>Nepal Trip</b><span>Dec 2026 – Jan 2027</span>";tree.appendChild(root);
+  const gs=document.createElement("div");gs.className="groups";tree.appendChild(gs);
+  for(const ph of PHASES){const g=document.createElement("div");g.className="group";
+    const pn=document.createElement("div");pn.className="node phase";pn.style.background=ph.col;pn.dataset.phase=ph.id;
+    pn.innerHTML=`<span class="tog">${collapsed.has(ph.id)?"＋":"−"}</span><b>${esc(ph.name)}</b><span>${esc(ph.sub)}</span>`;
+    const ds=document.createElement("div");ds.className="days"+(collapsed.has(ph.id)?" hide":"");
+    for(const d of DAYS.filter(x=>x.ph===ph.id)){const n=document.createElement("div");n.className="node day"+(selected===d.id?" sel":"");n.dataset.go=d.id;n.style.borderLeft=`5px solid ${ph.col}`;
+      n.innerHTML=`<span class="dt">${fmtDate(d.date,{day:"numeric",month:"short"})}</span><span class="tt">${esc(d.title)}</span><span class="al">🌙 ${esc(d.night.split(" (")[0])}${d.nightKey!=="blr"?" · "+nightAlt(d):""}</span>${jBadges(d.id)}`;ds.appendChild(n)}
+    g.append(pn,ds);gs.appendChild(g)}
+  const g=document.createElement("div");g.className="group";
+  const pn=document.createElement("div");pn.className="node phase";pn.style.background="#8a6d3b";pn.dataset.phase="tools";
+  pn.innerHTML=`<span class="tog">${collapsed.has("tools")?"＋":"−"}</span><b>Trip toolkit</b><span>Overview · permits · packing · offline</span>`;
+  const ds=document.createElement("div");ds.className="days"+(collapsed.has("tools")?" hide":"");
+  for(const t of TOOLS){const n=document.createElement("div");n.className="node tool"+(selected===t.id?" sel":"");n.dataset.go=t.id;n.style.borderLeft="5px solid #8a6d3b";n.textContent=t.t;ds.appendChild(n)}
+  g.append(pn,ds);gs.appendChild(g);
+  todayMark();requestAnimationFrame(drawWires);
+}
+function drawWires(){
+  const tree=$("#tree"),svg=$("#wires");if(getComputedStyle(svg).display==="none")return;
+  const tr=tree.getBoundingClientRect();svg.setAttribute("width",tree.scrollWidth);svg.setAttribute("height",tree.scrollHeight);
+  const R=el=>{const r=el.getBoundingClientRect();return{l:r.left-tr.left,r:r.right-tr.left,m:r.top-tr.top+r.height/2}};
+  const curve=(a,b,col,w)=>{const mx=(a[0]+b[0])/2;return`<path d="M${a[0]},${a[1]}C${mx},${a[1]} ${mx},${b[1]} ${b[0]},${b[1]}" stroke="${col}" stroke-width="${w}" fill="none" opacity=".75"/>`};
+  const root=R(tree.querySelector(".root"));let s="";
+  tree.querySelectorAll(".group").forEach(g=>{const pnEl=g.querySelector(".phase");const p=R(pnEl);const col=pnEl.style.background;
+    s+=curve([root.r,root.m],[p.l,p.m],col,3);
+    g.querySelectorAll(".days:not(.hide) .node").forEach(n=>{const d=R(n);s+=curve([p.r,p.m],[d.l,d.m],col,1.6)})});
+  svg.innerHTML=s;
+}
+$("#tree").addEventListener("click",e=>{
+  const ph=e.target.closest("[data-phase]");if(ph){const id=ph.dataset.phase;collapsed.has(id)?collapsed.delete(id):collapsed.add(id);buildTree();return}
+  const go=e.target.closest("[data-go]");if(go)open(go.dataset.go)});
+$("#expandAll").onclick=()=>{const all=[...PHASES.map(p=>p.id),"tools"];if(collapsed.size){collapsed.clear();$("#expandAll").textContent="Collapse all"}else{all.forEach(i=>collapsed.add(i));$("#expandAll").textContent="Expand all"}buildTree()};
+window.addEventListener("resize",()=>requestAnimationFrame(drawWires));$("#treeWrap").addEventListener("scroll",()=>requestAnimationFrame(drawWires));window.addEventListener("scroll",()=>requestAnimationFrame(drawWires));
+
+// ---------------- panels ----------------
+let map=null;
+function mapBlock(note){return`<div id="map"></div><div class="maptools"><label>Map: <select id="layerSel">${Object.entries(TILES).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join("")}</select></label><span id="routeNote">${note||""}</span></div>
+<div class="legend"><span><i style="border-color:#d2452b"></i>Road / jeep</span><span><i style="border-color:#2e7d32"></i>Trek on foot</span><span><i style="border-color:#5b5bd6;border-top-style:dashed"></i>Flight</span><span><i style="border-color:#888;border-top-style:dotted"></i>Approximate line (no routing data yet)</span></div>`}
+function initMap(){map=new MiniMap($("#map"));const sel=$("#layerSel");sel.value=map.layer;sel.onchange=()=>map.setLayer(sel.value)}
+function baseVec(){const v=[{t:"poly",pts:NEPAL,fill:"#f7f2e6",stroke:"#9b8b6e",w:1.2,dash:"5 3",base:1}];
+  RIVERS.forEach(r=>v.push({t:"line",pts:r.map(x=>typeof x==="string"?ll(x):x),stroke:"#7fb2d9",w:2,base:1}));
+  v.push({t:"poly",pts:PHEWA,fill:"#9cc7e8",stroke:"#7fb2d9",w:1,base:1});
+  PEAKS.forEach(p=>v.push({t:"peak",ll:[p.lat,p.lon],label:`${p.n} ${p.e.toLocaleString("en-IN")}`,minZ:p.n==="Everest"?5:8}));
+  return v}
+const COL={car:"#d2452b",foot:"#2e7d32",flight:"#5b5bd6"};
+function segVec(seg,r){return{t:"line",pts:r.pts,stroke:COL[seg.m],w:seg.m==="foot"?3.5:3.2,dash:seg.m==="flight"?"8 6":(r.approx?"2 5":null)}}
+function stopVecs(keys,mainSet){const v=[];const seen=new Set();for(const k of keys){if(seen.has(k))continue;seen.add(k);const p=PL[k];const main=mainSet.has(k);
+  v.push({t:"pt",ll:[p.lat,p.lon],r:main?6:3.5,fill:main?"#fff":"#eee",stroke:main?"#22272b":"#777",label:main||!p.minor?p.n+(p.e?` · ${p.e.toLocaleString("en-IN")} m`:""):(p.n),minZ:main?0:10})}return v}
+
+async function renderDayMap(d){
+  const base=baseVec();const segs=[];const keys=[];
+  d.segs.forEach(s=>keys.push(...s.p));
+  const main=new Set();d.segs.forEach(s=>{main.add(s.p[0]);main.add(s.p[s.p.length-1])});if(d.focus){keys.push(d.focus);main.add(d.focus)}
+  const draw=rs=>{map.vec=[...base,...rs.map((r,i)=>segVec(d.segs[i],r)),...stopVecs(keys,main)];map.render()};
+  const rs0=await Promise.all(d.segs.map((s,i)=>getRoute(d.id,i,s,false)));
+  draw(rs0);
+  const fitPts=d.segs.length?d.segs.filter(s=>s.m!=="flight"||d.segs.length===1).flatMap(s=>s.p.map(ll)):[ll(d.focus)];
+  map.fit(fitPts.length?fitPts:d.segs.flatMap(s=>s.p.map(ll)));
+  if(d.focus&&!d.segs.length){map.z=Math.min(13,map.maxZ());map.render()}
+  const note=$("#routeNote");const sum=rs=>rs.map((r,i)=>{const s=d.segs[i];const lbl=s.m==="flight"?"✈":s.m==="foot"?"🥾":"🚙";
+      return `${lbl} ${Math.round(r.km)} km${r.h&&s.m==="car"?` · ~${r.h.toFixed(1)} h (routing estimate)`:""}${r.approx?" (approx.)":""}`}).join(" · ");
+  if(!d.segs.length){note.textContent="";return}
+  note.textContent=sum(rs0)+(rs0.some(r=>r.approx)&&online()?" · fetching live route…":"");
+  if(rs0.some(r=>r.approx)&&online()){const rs=await Promise.all(d.segs.map((s,i)=>getRoute(d.id,i,s,true)));if(selected!==d.id)return;draw(rs);
+    note.textContent=sum(rs)+(rs.some(r=>r.err)?" · some legs drawn through waypoints (routing unavailable or detoured)":" · live OSM routing, cached for offline");}
+  else if(!rs0.some(r=>r.approx))note.textContent=sum(rs0)+" · from offline cache";
+  else note.textContent=sum(rs0)+" · offline: approximate lines through waypoints";
+}
+
+function wxTypicalTable(keys){const rows=keys.map(k=>{const c=CLIM[CK[k]];if(!c)return"";return`<tr><td class="wxplace">${esc(PL[k].n)} <span class="small">${PL[k].e.toLocaleString("en-IN")} m</span></td><td data-l="Day max / night min"><b>${c.hi}°C / ${c.lo}°C</b></td><td data-l="Wind">${c.w} km/h</td><td data-l="Feels like">${esc(c.note)}</td></tr>`}).join("");
+  return`<table class="wx"><tr class="hd"><th>Place</th><th>Day max / night min</th><th>Wind</th><th>What it feels like</th></tr>${rows}</table>`}
+async function fillLive(d){
+  const box=$("#live");if(!box)return;const keys=d.wx;
+  box.innerHTML=`<div class="small">${online()?"Loading live data…":"Offline: showing saved data, if any."}</div>`;
+  const parts=await Promise.all(keys.map(async k=>{const[f,l,n]=await Promise.all([wxForecast(k,d.date,true),wxLast(k,d.date,true),wxNow(k,true)]);return{k,f,l,n}}));
+  if(selected!==d.id)return;
+  box.innerHTML=`<table class="wx"><tr class="hd"><th>Place</th><th>Forecast for ${fmtDate(d.date,{day:"numeric",month:"short"})}</th><th>Same date last year (recorded)</th><th>Right now</th></tr>`+parts.map(({k,f,l,n})=>{
+    const fc=f.na?`<span class="small">Live forecast opens around ${fmtDate(f.from,{day:"numeric",month:"short"})} (16-day range).</span>`:f.err?`<span class="small">– (${esc(f.err)})</span>`:`<b>${n0(f.hi)}° / ${n0(f.lo)}°C</b><br>wind ${n0(f.w)} km/h, gusts ${n0(f.g)}<br>${WMO(f.code)}${f.sn>0?`, snow ${f.sn} cm`:f.p>0?`, ${f.p} mm`:""}<div class="small">updated ${ago(f.t)}</div>`;
+    const ly=l.err?`<span class="small">– (${esc(l.err)})</span>`:`${n0(l.hi)}° / ${n0(l.lo)}°C<br>wind ${n0(l.w)} km/h, gusts ${n0(l.g)}<br>${WMO(l.code)}${l.sn>0?`, snow ${l.sn} cm`:l.p>0?`, ${l.p} mm`:""}<div class="small">${l.d}</div>`;
+    const nw=n.err?`<span class="small">– (${esc(n.err)})</span>`:`${n0(n.tc)}°C (feels ${n0(n.fl)}°)<br>wind ${n0(n.w)} km/h, gusts ${n0(n.g)}<br>${WMO(n.code)}<div class="small">${ago(n.t)}</div>`;
+    return`<tr><td class="wxplace">${esc(PL[k].n)}</td><td data-l="Forecast for ${fmtDate(d.date,{day:"numeric",month:"short"})}">${fc}</td><td data-l="Same date last year (recorded)">${ly}</td><td data-l="Right now">${nw}</td></tr>`}).join("")+`</table>
+    <div class="small">Live and recorded values come from the Open-Meteo model, corrected for each stop's altitude. In deep valleys and on ridges, actual conditions can differ by several degrees.</div>`;
+}
+const B=(t,h,closed)=>`<details class="blk"${closed?"":" open"}><summary>${t}</summary>${h}</details>`;
+const ul=a=>"<ul>"+a.map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>";
+function placeLinks(d){const ks=[...new Set(d.segs.flatMap(s=>s.p).concat(d.focus?[d.focus]:[]))].filter(k=>!PL[k].minor||d.segs.some(s=>s.m==="foot"));
+  return ks.map(k=>{const p=PL[k];return`<a href="geo:${p.lat},${p.lon}?q=${p.lat},${p.lon}(${encodeURIComponent(p.n)})" title="Open in your phone's map app">${esc(p.n)} (${p.e.toLocaleString("en-IN")} m)</a>`}).join(" ")}
+function osmDir(d){const s=d.segs.filter(x=>x.m!=="flight");if(!s.length)return"";const a=PL[s[0].p[0]],b=PL[s[s.length-1].p.slice(-1)[0]];const eng=s.every(x=>x.m==="foot")?"fossgis_osrm_foot":"fossgis_osrm_car";
+  return`<a target="_blank" rel="noopener" href="https://www.openstreetmap.org/directions?engine=${eng}&route=${a.lat}%2C${a.lon}%3B${b.lat}%2C${b.lon}">Open directions on openstreetmap.org ↗</a>`}
+
+function openDay(d){
+  const idx=DAYS.indexOf(d);const ph=PHASES.find(p=>p.id===d.ph);
+  const nightChip=d.alt2?`🌙 ${d.night} (${PL.marpha.e.toLocaleString("en-IN")} m / ${PL.jom.e.toLocaleString("en-IN")} m)`:`🌙 ${d.night}${d.nightKey!=="blr"?" · "+nightAlt(d):""}`;
+  $("#pbody").innerHTML=`<div class="ph"><div class="kicker" style="color:${ph.col}">Day ${idx+1} of ${DAYS.length} · ${fmtDate(d.date)} · ${esc(ph.name)}</div><h2>${esc(d.title)}</h2>
+   <div class="chips"><span class="chip night">${esc(nightChip)}</span><span class="chip">⏱ ${esc(d.stats.time)}</span><span class="chip">📏 ${esc(d.stats.dist)}</span><span class="chip">⛰ ${esc(d.stats.alt)}</span><span id="stayChip"></span></div>
+   <div class="links">${idx>0?`<a class="pn" href="#${DAYS[idx-1].id}">← ${fmtDate(DAYS[idx-1].date,{day:"numeric",month:"short"})}</a>`:""}${idx<DAYS.length-1?`<a class="pn" href="#${DAYS[idx+1].id}">${fmtDate(DAYS[idx+1].date,{day:"numeric",month:"short"})} →</a>`:""}${osmDir(d)}</div></div>
+   <div id="journal" class="sec jsec"></div>
+   ${mapBlock()}
+   <div class="sec">${B("What to expect",ul(d.expect))}${B("Explore / do (fits the time you have)",ul(d.explore))}${B("Tips",ul(d.tips))}
+   ${B("Weather: typical for late Dec / early Jan",wxTypicalTable(d.wx)+'<div class="small">These typical ranges are approximate estimates for planning, not measured averages. Use the live and recorded data below to check them.</div>')}
+   ${B("Weather: live and recorded",'<div id="live"></div>')}
+   <div id="nearbyWrap">${B("Nearby: restaurants, stays, ATMs, health, sights",'<div id="nearby"></div>',true)}</div>
+   ${B("Places (open in your phone's map app)",'<div class="links">'+placeLinks(d)+'</div>')}
+   <div class="small swipehint">Tip: swipe left or right on the text to change day.</div></div>`;
+  renderJournal(d);initMap();renderDayMap(d);fillLive(d);
+  const nbd=document.querySelector("#nearbyWrap details");if(nbd)nbd.addEventListener("toggle",()=>{if(nbd.open)renderNearby(d,true)});
+}
+
+function altChart(){const W=560,H=170,pl=36,pr=10,pt=12,pb=40;const pts=DAYS.map(d=>PL[d.nightKey].e);const max=4500;
+  const X=i=>pl+i*(W-pl-pr)/(DAYS.length-1),Y=e=>pt+(H-pt-pb)*(1-e/max);
+  let s=`<svg class="altchart" viewBox="0 0 ${W} ${H}" width="100%">`;
+  [0,1000,2000,3000,4000].forEach(e=>s+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(e)}" y2="${Y(e)}" stroke="#eee6da"/><text x="${pl-4}" y="${Y(e)+3}" text-anchor="end">${e/1000}k</text>`);
+  s+=`<path d="${pts.map((e,i)=>(i?"L":"M")+X(i)+","+Y(e)).join("")}" fill="none" stroke="#b5532a" stroke-width="2.5"/>`;
+  DAYS.forEach((d,i)=>{s+=`<a href="#${d.id}"><circle cx="${X(i)}" cy="${Y(pts[i])}" r="4" fill="#fff" stroke="#b5532a" stroke-width="2"><title>${fmtDate(d.date,{day:"numeric",month:"short"})}: ${d.night} ${pts[i]} m</title></circle></a><text x="${X(i)}" y="${H-pb+14}" text-anchor="middle" transform="rotate(-50 ${X(i)} ${H-pb+14})">${fmtDate(d.date,{day:"numeric",month:"short"})}</text>`});
+  return s+`<text x="${X(DAYS.findIndex(d=>d.id==="d31"))}" y="${Y(4130)-8}" text-anchor="middle" style="font-weight:700">ABC 4,130 m</text></svg>`}
+async function openOverview(){
+  $("#pbody").innerHTML=`<div class="ph"><div class="kicker">Overview</div><h2>Nepal: Lower Mustang + Annapurna Base Camp</h2>
+   <div class="chips"><span class="chip">18 days</span><span class="chip">Highest sleep 4,130 m (ABC, 31 Dec)</span><span class="chip">Highest point about 3,800 m (Muktinath) before the trek</span><span class="chip">8 trek days</span></div></div>
+   ${mapBlock("Whole route. Click a day in the mindmap for its detailed map.")}
+   <div class="sec"><h3>Sleeping altitude by night (click a point)</h3>${altChart()}
+   <div class="small">The Mustang loop (2,700–3,800 m) works as natural acclimatisation for ABC a week later.</div>
+   <h3>The plan at a glance</h3><table class="wx"><tr class="hd"><th>Date · route</th><th>Night</th></tr>${DAYS.map(d=>`<tr><td data-l="${fmtDate(d.date,{weekday:"short",day:"numeric",month:"short"})}"><a href="#${d.id}" style="color:inherit;font-weight:600">${esc(d.title)}</a></td><td data-l="Night">${esc(d.night)}</td></tr>`).join("")}</table></div>`;
+  initMap();
+  const vec=baseVec();const keys=new Set();const main=new Set();const fit=[];
+  for(const d of DAYS){for(let i=0;i<d.segs.length;i++){const s=d.segs[i];const r=await getRoute(d.id,i,s,false);vec.push(segVec(s,r));s.p.forEach(k=>keys.add(k));main.add(d.nightKey);
+    if(!s.p.includes("blr"))s.p.forEach(k=>fit.push(ll(k)))}}
+  ["gkp","pkr","jom","kag","mukt","marpha","ghandruk","chh","abc","jhinu","thamel"].forEach(k=>main.add(k));
+  const LBL=new Set(["gkp","sun","pkr","jom","mukt","ghandruk","abc","thamel"]);map.vec=[...vec,...stopVecs([...keys].filter(k=>main.has(k)),main).map(v=>{const k=Object.keys(PL).find(x=>PL[x].lat===v.ll[0]&&PL[x].lon===v.ll[1]);if(!LBL.has(k)){v.label="";v.r=4}else v.label=PL[k].n.split(" (")[0];return v})];map.fit(fit,20);
+}
+
+const STATIC={
+ journal:{t:"Bookings & journal",k:"Toolkit",h:""},
+ tickets:{t:"Tickets & boarding passes",k:"Toolkit",h:""},
+ expenses:{t:"Expenses & budget",k:"Toolkit",h:""},
+ summary:{t:"Trip summary",k:"Toolkit",h:""},
+ sync:{t:"Sync",k:"Toolkit",h:""},
+ essentials:{t:"Permits, money & safety",k:"Toolkit",h:`
+ <div class="warn">Rules in Nepal change often. Treat the items marked ⚠ as things to confirm at the Nepal Tourism Board (NTB) office in Pokhara or with a registered agency before you travel. This is not official advice.</div>
+ <h3>ID & border</h3><ul><li>Indian citizens don't need a visa. Carry a <b>passport or Voter ID (Election card)</b>; it's used at the border, for permits, at hotels and for domestic flights. Aadhaar is generally not accepted as a travel document. ⚠</li><li>Keep 6–8 passport photos and printed and phone copies of your ID.</li></ul>
+ <h3>Trek permits</h3><ul><li><b>ACAP (Annapurna Conservation Area Permit)</b>: NPR 1,000 for SAARC nationals (tax included). Get it online at epermit.ntnc.org.np (2.9% card fee) or at the NTB office in Pokhara. It costs double if you buy it at a checkpost.</li><li>Jomsom, Kagbeni and Muktinath, as well as the whole ABC route, are inside the Conservation Area. You leave on Dec 24 and re-enter on Dec 26, so ask whether one permit covers both entries or whether you need two. ⚠</li><li><b>Guide rule</b>: since 2023 Nepal has required foreign trekkers to use a licensed guide arranged through a registered agency. How this applies to Indian/SAARC trekkers on ABC has been reported inconsistently, so confirm before Dec 26. ⚠</li><li>TIMS: requirements have changed several times. An agency will add it if needed. ⚠</li><li>Don't go north of Kagbeni: Upper Mustang needs a separate, expensive restricted-area permit.</li></ul>
+ <h3>Money</h3><ul><li>The Nepali rupee is pegged at about NPR 1.6 per ₹1.</li><li>Recent reports say Indian ₹200 and ₹500 notes issued after 9 Nov 2016 are now allowed, up to ₹25,000 per person. Older ₹500/₹1,000 notes are banned. ⚠</li><li>There are ATMs in Pokhara, Jomsom and Kathmandu. On the trek, carry all the cash you'll need from Pokhara: lodges charge for hot showers, charging, Wi-Fi and boiled water, and prices rise with altitude.</li></ul>
+ <h3>Altitude & health</h3><ul><li>Your highest sleep is 4,130 m (ABC). Watch for headache, nausea, dizziness or breathlessness at rest. If symptoms get worse, <b>go down</b>. Discuss acetazolamide with your doctor before the trip.</li><li>Travel insurance should cover trekking and helicopter evacuation up to at least 4,500 m. ⚠</li><li>Purify water (tablets or filter) rather than buying plastic bottles.</li></ul>
+ <h3>Winter specifics</h3><ul><li>The days are short: in Pokhara, sunrise is about 6:50–7:00 am and sunset about 5:15–5:25 pm.</li><li>In Mustang the wind gets up from late morning, so travel and sightsee early.</li><li>After snowfall, the Deurali–MBC section can carry avalanche risk. Ask the lodges and checkpost each morning.</li><li>Fog at Gorakhpur, Pokhara and Kathmandu airports can delay flights. Your plan has slack around both flights.</li></ul>
+ <h3>Useful numbers (confirm locally) ⚠</h3><ul><li>Nepal Tourist Police: 1144 · Police: 100 · Ambulance: 102</li><li>Save your hotel, jeep counter and agency numbers offline.</li></ul>`},
+ packing:{t:"Winter packing list (ABC in late December)",k:"Toolkit",h:`
+ <h3>Sleep & warmth</h3><ul><li>Sleeping bag rated to -15°C (rentable in Pokhara), plus an optional liner.</li><li>Down jacket (800-fill, or rated to about -10°C), fleece mid-layer, and 2 sets of thermal base layers.</li><li>Windproof/waterproof shell jacket and trousers, which also help a lot in the Mustang wind.</li><li>Warm hat, balaclava or buff, liner gloves plus insulated gloves, and warm socks (3–4 pairs).</li></ul>
+ <h3>Feet & traction</h3><ul><li>Broken-in waterproof trekking boots, and camp sandals or flip-flops (also for the hot springs).</li><li>Microspikes for the ice and snow from Himalaya to ABC.</li><li>Trekking poles: you'll appreciate them on the Chhomrong stairs and the Jan 1 descent.</li></ul>
+ <h3>Kit</h3><ul><li>Headlamp plus spare batteries; a 20,000 mAh power bank (charging costs money and is slow up high).</li><li>UV400 sunglasses, SPF 50 sunscreen, and SPF lip balm.</li><li>Two 1 L bottles (one doubles as a hot-water bottle at night), plus purification tablets or a filter.</li><li>A 35–45 L daypack and a pack cover. Dry bags for clothes.</li><li>First aid: blister kit, ORS, painkillers, personal medicines (ask your doctor about AMS medication).</li><li>A towel, toilet paper, hand sanitiser, wet wipes, and a trash bag to carry your rubbish out.</li></ul>
+ <h3>Documents</h3><ul><li>Passport or Voter ID plus copies, photos, permits, insurance details, and cash in small notes.</li></ul>`},
+ offline:{t:"Offline use & data sources",k:"Toolkit",h:`
+ <h3>How offline works</h3><ul><li>This is one self-contained file. The mindmap, all the day details, the typical weather, and an approximate vector map (stops, routes, rivers, peaks, border) work with <b>no internet</b>.</li><li>While you're online, press <b>Save for offline</b> in the top bar. It fetches real road and trail routing for every leg, last year's recorded weather for every stop, and any live forecasts in range, then stores them in this browser on this device.</li><li>Press it again within about 2 weeks of departure (from about 4 Dec for the first days) to capture live forecasts, and once more just before you leave Pokhara for the trek.</li><li>It also saves nearby restaurants, stays, ATMs, clinics and sights around each stop (from OpenStreetMap), so they're searchable offline.</li><li>Map tiles (the background imagery) need internet. Tiles you've already viewed may stay in your browser cache, but that isn't guaranteed. For real offline navigation, install <b>Organic Maps</b> or <b>maps.me</b> and download the Nepal map. The place links in each day open there via <code>geo:</code> links.</li><li>Saved data belongs to the browser and device where you pressed the button. Open the file in that same browser on the trail. On a phone, open it in Chrome or Firefox (not a file previewer), then press Save for offline.</li></ul>
+ <ul><li>Your journal (bookings, notes, photos, videos) is also stored only in this browser. Back it up from <a href="#journal">Bookings & journal</a>.</li></ul><div id="cacheInfo" class="small"></div>
+ <h3>Data sources</h3><ul><li>Map tiles: OpenTopoMap, CARTO, OpenStreetMap (© OpenStreetMap contributors).</li><li>Routing: OSRM servers at routing.openstreetmap.de (car and foot profiles). If a leg can't be routed sensibly, it's drawn as a dotted line through the waypoints.</li><li>Weather: Open-Meteo forecast and historical archive APIs, corrected for each stop's altitude.</li><li>Typical temperatures and winds, travel times, and trail coordinates are planning estimates and may be off by a margin. Check them locally.</li></ul>`}
+};
+function openStatic(id){const s=STATIC[id];const h=s.h.replace(/<h3>(.*?)<\/h3>([\s\S]*?)(?=<h3>|$)/g,(m,a,b)=>B(a,b));$("#pbody").innerHTML=`<div class="ph"><div class="kicker">${s.k}</div><h2>${s.t}</h2></div><div class="sec">${h}</div>`;
+  if(id==="offline"){const t=store.get("savedAt");$("#cacheInfo").textContent=t?`Last saved for offline: ${new Date(t).toLocaleString()} (${ago(t)}).`:"Nothing saved for offline yet in this browser."}}
+
+const isMobile=()=>matchMedia("(max-width:900px)").matches;
+const ORDER=DAYS.map(d=>d.id);
+function open(id,fromHash){
+  const wasOpen=$("#panel").classList.contains("open")&&isMobile();
+  if(!fromHash&&location.hash!=="#"+id){if(isMobile()&&!wasOpen)history.pushState({p:1},"","#"+id);else history.replaceState(history.state,"","#"+id)}
+  selected=id;
+  document.querySelectorAll(".node.sel").forEach(n=>n.classList.remove("sel"));
+  const n=document.querySelector(`[data-go="${id}"]`);if(n)n.classList.add("sel");
+  const d=DAYS.find(x=>x.id===id);
+  if(d)openDay(d);else if(id==="overview")openOverview();else if(id==="journal")openJournalPage();else if(id==="tickets")openTicketsPage();else if(id==="expenses")openExpensesPage();else if(id==="summary")openSummaryPage();else if(id==="sync")openSyncPage();else if(STATIC[id])openStatic(id);
+  $("#panel").scrollTop=0;$("#panel").classList.add("open");
+  const i=ORDER.indexOf(id);const dd=DAYS[i];
+  $("#mtitle").textContent=dd?`Day ${i+1}/${DAYS.length} · ${fmtDate(dd.date,{weekday:"short",day:"numeric",month:"short"})}`:(id==="overview"?"Trip overview":"Trip toolkit");
+  const pv=$("#mPrev"),nx=$("#mNext");
+  pv.disabled=i<=0;pv.style.visibility=i<=0?"hidden":"";
+  pv.textContent=i>0?`‹ ${fmtDate(DAYS[i-1].date,{day:"numeric",month:"short"})}`:"";
+  nx.style.visibility=i===DAYS.length-1?"hidden":"";
+  nx.textContent=i<0?"Start: Day 1 ›":i<DAYS.length-1?`${fmtDate(DAYS[i+1].date,{day:"numeric",month:"short"})} ›`:"";
+  if(isMobile())document.body.style.overflow="hidden";
+}
+function closePanel(){$("#panel").classList.remove("open");document.body.style.overflow="";
+  const n=document.querySelector(".node.sel");if(n&&isMobile())n.scrollIntoView({block:"center"})}
+function step(dir){const i=ORDER.indexOf(selected);const j=i<0?0:i+dir;if(j>=0&&j<DAYS.length)open(DAYS[j].id)}
+$("#mPrev").onclick=()=>step(-1);$("#mNext").onclick=()=>step(1);
+$("#mTop").onclick=()=>$("#panel").scrollTo({top:0,behavior:"smooth"});
+(function(){let sx=0,sy=0,ok=false;const pb=$("#pbody");
+  pb.addEventListener("touchstart",e=>{ok=!e.target.closest(".mm,table,.altchart");if(e.touches.length!==1)ok=false;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  pb.addEventListener("touchend",e=>{if(!ok||ORDER.indexOf(selected)<0)return;const t=e.changedTouches[0];const dx=t.clientX-sx,dy=t.clientY-sy;
+    if(Math.abs(dx)>80&&Math.abs(dx)>1.8*Math.abs(dy))step(dx<0?1:-1)},{passive:true})})();
+window.addEventListener("popstate",()=>{const id=location.hash.slice(1);if(id&&(ORDER.includes(id)||id==="overview"||STATIC[id]))open(id,true);else closePanel()});
+$("#closePanel").onclick=()=>{if(history.state&&history.state.p)history.back();else{closePanel();history.replaceState(null,"",location.pathname+location.search)}};
+window.addEventListener("hashchange",()=>{const id=location.hash.slice(1);if(id&&id!==selected)open(id,true)});
+$("#pbody").addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();open(a.getAttribute("href").slice(1))});
+
+// ---------------- trip journal: bookings, notes, photos & videos (IndexedDB, this browser only) ----------------
+const MEMJ={items:[],media:[]};
+const JDB={db:null,ok:false,
+  open(){return new Promise(res=>{try{const r=indexedDB.open("nepal26-journal",1);
+    r.onupgradeneeded=()=>{const db=r.result;["items","media"].forEach(s=>{if(!db.objectStoreNames.contains(s))db.createObjectStore(s,{keyPath:"id"})})};
+    r.onsuccess=()=>{this.db=r.result;this.ok=true;res(true)};r.onerror=()=>res(false);r.onblocked=()=>res(false)}catch(e){res(false)}})},
+  st(s,m){return this.db.transaction(s,m).objectStore(s)},
+  all(s){return new Promise((res,rej)=>{if(!this.ok)return res(MEMJ[s].slice());const q=this.st(s,"readonly").getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error)})},
+  put(s,o){return new Promise((res,rej)=>{if(!this.ok){const a=MEMJ[s];const i=a.findIndex(x=>x.id===o.id);i>=0?a[i]=o:a.push(o);return res()}
+    const t=this.db.transaction(s,"readwrite");t.objectStore(s).put(o);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})},
+  del(s,id){return new Promise((res,rej)=>{if(!this.ok){MEMJ[s]=MEMJ[s].filter(x=>x.id!==id);return res()}
+    const t=this.db.transaction(s,"readwrite");t.objectStore(s).delete(id);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
+};
+const J={items:[],media:[]};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+async function loadJournal(){await JDB.open();try{J.items=await JDB.all("items");J.media=await JDB.all("media")}catch(e){}}
+async function jPut(s,o,keepU){if(!keepU)o.u=Date.now();await JDB.put(s,o);if(!keepU)GD.touch();const a=J[s];const i=a.findIndex(x=>x.id===o.id);i>=0?a[i]=o:a.push(o)}
+async function jDel(s,id){await JDB.del(s,id);J[s]=J[s].filter(x=>x.id!==id);const t=store.get("tombs")||{};t[id]={s,u:Date.now()};store.set("tombs",t);GD.touch()}
+const jBk=day=>J.items.filter(x=>x.day===day&&x.kind==="booking").sort((a,b)=>a.t-b.t);
+const jNt=day=>J.items.filter(x=>x.day===day&&x.kind==="note").sort((a,b)=>a.t-b.t);
+const jMd=day=>J.media.filter(x=>x.day===day&&!x.doc).sort((a,b)=>a.t-b.t);
+// ---------------- social media links ----------------
+const jLk=day=>J.items.filter(x=>x.kind==="link"&&x.day===day).sort((a,b)=>a.t-b.t);
+const safeUrl=u=>{try{const x=new URL(String(u).trim());return/^https?:$/.test(x.protocol)?x.href:null}catch(e){return null}};
+function linkInfo(url){let h="";try{h=new URL(url).hostname.replace(/^www\.|^m\./,"")}catch(e){}
+  const P=[[/youtu\.?be/,"YouTube","▶️","#ff0000"],[/instagram\.com/,"Instagram","📸","#d62976"],[/facebook\.com|fb\.watch/,"Facebook","📘","#1877f2"],[/(^|\.)x\.com|twitter\.com/,"X","𝕏","#111"],[/tiktok\.com/,"TikTok","🎵","#111"],[/vimeo\.com/,"Vimeo","🎞","#1ab7ea"],[/photos\.app\.goo\.gl|photos\.google\.com/,"Google Photos","🖼","#4285f4"],[/drive\.google\.com/,"Google Drive","📁","#188038"],[/threads\.net/,"Threads","@","#111"],[/linkedin\.com/,"LinkedIn","in","#0a66c2"]];
+  const m=P.find(p=>p[0].test(h));let yt=null;
+  if(m&&m[1]==="YouTube"){const r=url.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/live\/|\/embed\/)([\w-]{11})/);if(r)yt=r[1]}
+  return{platform:m?m[1]:h||"Link",icon:m?m[2]:"🔗",col:m?m[3]:"#666",host:h,yt}}
+function linkCard(l,editable){const i=linkInfo(l.url);const u=safeUrl(l.url);
+  return`<div class="lcard"><a class="lthumb" href="${esc(u||"#")}" target="_blank" rel="noopener noreferrer" style="--lc:${i.col}">${i.yt?`<img src="https://img.youtube.com/vi/${i.yt}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`:""}<span>${i.icon}</span></a>
+  <div class="lbody"><a href="${esc(u||"#")}" target="_blank" rel="noopener noreferrer"><b>${esc(l.title||i.platform+" video")}</b></a><div class="small">${esc(i.platform)}${i.host&&i.platform!==i.host?` · ${esc(i.host)}`:""}${l.who?` · by ${esc(l.who)}`:""}</div>
+  ${editable?`<div class="jact" style="margin-top:2px"><button class="lnk" data-j="edLk" data-id="${l.id}">Edit</button><button class="lnk" data-j="delLk" data-id="${l.id}">Delete</button></div>`:""}</div></div>`}
+function linkForm(l){return`<form class="jform lform" data-id="${l?l.id:""}">
+  <label>Link (YouTube, Instagram, Facebook, X, TikTok, Google Photos…)<div style="display:flex;gap:6px"><input name="url" type="url" inputmode="url" required value="${l?esc(l.url):""}" placeholder="https://…"><button class="btn" type="button" data-j="pasteLk">Paste</button></div></label>
+  <label>Title (optional)<input name="title" value="${l?esc(l.title||""):""}" placeholder="e.g. Sunrise at ABC reel"></label>
+  <label>Posted by (optional)<input name="who" value="${l?esc(l.who||""):""}" placeholder="e.g. Rahul"></label>
+  <div class="small" id="lkErr"></div>
+  <div class="jact"><button class="btn pri" type="submit">Save link</button><button class="btn" type="button" data-j="cancel">Cancel</button></div></form>`}
+
+function jBadges(day){const tk=J.media.filter(m=>m.doc&&m.day===day).length,b=jBk(day).length,n=jNt(day).length,m=jMd(day).length,x=jEx(day).length,lk=jLk(day).length;if(!b&&!n&&!m&&!x&&!lk&&!tk)return"";
+  return`<span class="jb">${b?`<span title="Bookings">🏨 ${b}</span>`:""}${n?`<span title="Notes">📝 ${n}</span>`:""}${m?`<span title="Photos & videos">📷 ${m}</span>`:""}${lk?`<span title="Social media links">🔗 ${lk}</span>`:""}${tk?`<span title="Tickets & passes">🎫 ${tk}</span>`:""}${x?`<span title="Spent this day">💰 ${inr(dayTotal(day))}</span>`:""}</span>`}
+const BTYPES={stay:"🏨 Stay",transport:"🚙 Jeep / taxi",bus:"🚌 Bus",flight:"✈️ Flight",permit:"🪪 Permit",activity:"🎟 Activity",other:"📌 Other"};
+const BSTAT={planned:"Planned",booked:"Booked",paid:"Paid",cancelled:"Cancelled"};
+const fmtTime=t=>new Date(t).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+const fmtSize=b=>b>1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB";
+let THUMBS=[];
+// ---------------- ticket / boarding-pass attachments & booking→expense link ----------------
+const jAt=bkId=>J.media.filter(m=>m.doc&&m.att===bkId).sort((a,b)=>a.t-b.t);
+const BK2EX={stay:"stay",flight:"flight",transport:"transport",bus:"transport",permit:"permit",activity:"activity",other:"other"};
+function attChips(b){const at=jAt(b.id);return`<div class="tkts">${at.map(m=>{let u="";if(m.thumb){u=URL.createObjectURL(m.thumb);THUMBS.push(u)}
+  return`<button class="tkt" data-j="viewAt" data-id="${m.id}" title="${esc(m.name||"")}">${u?`<img src="${u}" alt="">`:`<span class="pdf">PDF</span>`}<span class="tn">${esc((m.name||"ticket").slice(0,28))}</span></button>`}).join("")}
+  <label class="tkt add">📎<span class="tn">Attach ticket / pass</span><input type="file" data-att="${b.id}" accept="application/pdf,image/*" multiple hidden></label></div>`}
+async function addAttachments(b,files,stEl){let ok=0,fail=0;
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  for(const f of files){const isPdf=f.type==="application/pdf"||/\.pdf$/i.test(f.name),isImg=f.type.startsWith("image/");if(!isPdf&&!isImg){fail++;continue}
+    if(stEl)stEl.textContent=`Saving ${f.name}…`;
+    try{let thumb=null;if(isImg){try{thumb=await scaleImage(f,360,.8)}catch(e){}}
+      await jPut("media",{id:uid(),day:b.day,doc:true,att:b.id,type:isPdf?"application/pdf":f.type,name:f.name,size:f.size,blob:f,thumb,caption:"",t:Date.now(),added:Date.now()});ok++}
+    catch(e){fail++}}
+  if(stEl)stEl.textContent=fail?`${ok} attached, ${fail} skipped (only PDF or image files).`:"";return ok}
+async function syncBookingExpense(b){const exId="ex-"+b.id;const cur=J.items.find(x=>x.id===exId);
+  const amt=+b.amt;const want=b.toEx&&amt>0&&b.status!=="cancelled";
+  if(want){const last=store.get("exLast")||{};const e=Object.assign(cur||{id:exId,kind:"expense",t:b.t||Date.now()},{day:b.day,bk:b.id,cat:BK2EX[b.type]||"other",desc:b.name||(BTYPES[b.type]||"Booking").replace(/^\S+\s/,""),amount:amt,cur:b.cur||"NPR",mode:b.mode||last.mode||"cash",by:b.by||""});
+    await jPut("items",e)}
+  else if(cur)await jDel("items",exId)}
+let DVURL=null;
+function openDoc(id){const m=J.media.find(x=>x.id===id);if(!m)return;const b=J.items.find(x=>x.id===m.att);
+  let dv=$("#dv");if(!dv){dv=document.createElement("div");dv.id="dv";document.body.appendChild(dv);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&dv.classList.contains("open"))closeDoc()})}
+  if(DVURL)URL.revokeObjectURL(DVURL);DVURL=URL.createObjectURL(m.blob);const isPdf=m.type==="application/pdf";
+  dv.innerHTML=`<div class="lbtop"><span>${esc(b?b.name||"Ticket":"Ticket")}${b&&b.ref?` · ref ${esc(b.ref)}`:""} · ${esc(m.name||"")} · ${fmtSize(m.size)}</span><button class="btn" data-x>✕</button></div>
+   <div class="lbmedia">${isPdf?(isMobile()?`<div class="pdfbig">📄<div>${esc(m.name||"ticket.pdf")}</div><div class="small" style="color:#bbb">Tap “Open PDF” to view it in your phone's PDF viewer.</div></div>`:`<iframe src="${DVURL}" title="PDF"></iframe>`):`<img src="${DVURL}" alt="">`}</div>
+   ${isPdf?"":'<div class="small" style="text-align:center;color:#bbb">Tip: turn screen brightness up when showing a QR code or barcode.</div>'}
+   <div class="lbbar"><a class="btn" href="${DVURL}" target="_blank" rel="noopener">${isPdf?"Open PDF":"Open full size"}</a><a class="btn" href="${DVURL}" download="${esc(m.name||"ticket")}">Download</a><button class="btn" data-del>Remove</button></div>`;
+  dv.classList.add("open");dv.querySelector("[data-x]").onclick=closeDoc;
+  dv.querySelector("[data-del]").onclick=async e=>{if(!confirmInline(e.target,"Tap again to remove"))return;await jDel("media",m.id);closeDoc();rerenderCurrent()}}
+function closeDoc(){const dv=$("#dv");if(dv){dv.classList.remove("open");dv.innerHTML=""}if(DVURL){URL.revokeObjectURL(DVURL);DVURL=null}}
+function rerenderCurrent(){const d=DAYS.find(x=>x.id===selected);if(d){renderJournal(d);buildTree()}else if(selected==="tickets")openTicketsPage()}
+document.addEventListener("change",async e=>{const inp=e.target.closest&&e.target.closest("input[data-att]");if(!inp)return;const b=J.items.find(x=>x.id===inp.dataset.att);if(!b)return;
+  const n=await addAttachments(b,[...inp.files]);rerenderCurrent()});
+document.addEventListener("click",e=>{const t=e.target.closest('[data-j="viewAt"]');if(!t)return;e.preventDefault();e.stopPropagation();openDoc(t.dataset.id)},true);
+function openTicketsPage(){THUMBS.forEach(u=>URL.revokeObjectURL(u));THUMBS=[];
+  const bks=J.items.filter(x=>x.kind==="booking"&&x.status!=="cancelled"&&(["flight","bus","transport","permit","activity"].includes(x.type)||jAt(x.id).length)).sort((a,b)=>ORDER.indexOf(a.day)-ORDER.indexOf(b.day)||a.t-b.t);
+  $("#pbody").innerHTML=`<div class="ph"><div class="kicker">Toolkit</div><h2>Tickets & boarding passes</h2><div class="small">Everything you need at a counter, in trip order. Tap a ticket to show it full screen. Add tickets from a day's journal (Stays & bookings), or attach them here.</div></div>
+   <div class="sec">${bks.length?bks.map(b=>{const d=DAYS.find(x=>x.id===b.day);return`<div class="jcard tcard"><div class="small">${d?`<a href="#${d.id}">${fmtDate(d.date,{weekday:"short",day:"numeric",month:"short"})}</a> · `:""}${BTYPES[b.type]||""}${b.when?" · "+esc(b.when):""}</div>
+     <div class="jrow"><b>${esc(b.name||"(no name)")}</b><span class="bst bst-${b.status}">${BSTAT[b.status]||""}</span></div>${b.ref?`<div>Ref / PNR: <b class="kc">${esc(b.ref)}</b></div>`:""}${attChips(b)}</div>`}).join("")
+     :'<div class="small">No tickets yet. Open a day, go to <b>My journal → + Add stay / booking</b>, choose Flight, Bus or Transport, and attach the PDF or a photo of the ticket.</div>'}</div>`}
+
+
+function bookingCard(b){return`<div class="jcard"><div class="jrow"><b>${esc(b.name||"(no name)")}</b><span class="bst bst-${b.status}">${BSTAT[b.status]||""}</span></div>
+  <div class="small">${BTYPES[b.type]||""}${b.when?` · ${esc(b.when)}`:""}${+b.amt?` · <b>${money(b.amt,b.cur||"NPR")}</b>${J.items.some(x=>x.id==="ex-"+b.id)?" · 💰 in expenses":""}`:b.cost?` · ${esc(b.cost)}`:""}</div>
+  ${b.ref?`<div>Ref: <b>${esc(b.ref)}</b></div>`:""}
+  ${b.phone?`<div>📞 <a href="tel:${esc(b.phone.replace(/[^+\d]/g,""))}">${esc(b.phone)}</a></div>`:""}
+  ${b.addr?`<div>📍 ${esc(b.addr)}</div>`:""}
+  ${b.notes?`<div class="pre">${esc(b.notes)}</div>`:""}
+  ${attChips(b)}
+  <div class="jact"><button class="lnk" data-j="edBk" data-id="${b.id}">Edit</button><button class="lnk" data-j="delBk" data-id="${b.id}">Delete</button></div></div>`}
+function bookingForm(d,b){b=b||{type:"stay",status:"booked",name:d.nightKey&&d.nightKey!=="blr"?"":"",when:""};
+  return`<form class="jform" data-id="${b.id||""}">
+  <div class="g2"><label>Type<select name="type">${Object.entries(BTYPES).map(([k,v])=>`<option value="${k}"${b.type===k?" selected":""}>${v}</option>`).join("")}</select></label>
+  <label>Status<select name="status">${Object.entries(BSTAT).map(([k,v])=>`<option value="${k}"${b.status===k?" selected":""}>${v}</option>`).join("")}</select></label></div>
+  <label>Name (hotel / lodge / operator)<input name="name" value="${esc(b.name||"")}" placeholder="e.g. Hotel name in ${esc(d.night.split(" (")[0])}"></label>
+  <div class="g2"><label>Check-in / time<input name="when" value="${esc(b.when||"")}" placeholder="e.g. 2 pm, 1 night"></label>
+  <label>Booking ref / PNR<input name="ref" value="${esc(b.ref||"")}"></label></div>
+  <div class="g2"><label>Cost<input name="amt" type="number" inputmode="decimal" step="any" min="0" value="${b.amt!=null?esc(b.amt):""}" placeholder="${b.cost?esc(b.cost):"0"}"></label>
+  <label>Currency<select name="cur">${["NPR","INR","USD"].map(c=>`<option${(b.cur||(store.get("exLast")||{}).cur||"NPR")===c?" selected":""}>${c}</option>`).join("")}</select></label></div>
+  <label class="opt"><input type="checkbox" name="toEx"${b.id?(b.toEx?" checked":""):" checked"}> 💰 Add this cost to expenses</label>
+  <div class="g2 exopts"><label>Paid with<select name="mode">${Object.entries(EMODE).map(([k,v])=>`<option value="${k}"${(b.mode||(store.get("exLast")||{}).mode||"cash")===k?" selected":""}>${v}</option>`).join("")}</select></label>
+  <label>Paid by (optional)<input name="by" value="${esc(b.by!=null?b.by:(store.get("exLast")||{}).by||"")}"></label></div>
+  <div class="small">Planned and cancelled bookings are left out of expenses until they're booked or paid.</div>
+  <label>Phone<input name="phone" type="tel" value="${esc(b.phone||"")}" placeholder="+977…"></label>
+  <label>Address / how to find it<input name="addr" value="${esc(b.addr||"")}"></label>
+  <label>Notes<textarea name="notes" rows="2" placeholder="Room type, inclusions, cancellation terms…">${esc(b.notes||"")}</textarea></label>
+  <label>📎 Ticket / boarding pass / voucher (PDF or photo)<input type="file" name="files" accept="application/pdf,image/*" multiple></label>
+  ${b.id&&jAt(b.id).length?`<div class="small">Attached: ${jAt(b.id).map(m=>esc(m.name||"file")).join(", ")} (tap one on the card to view or remove it)</div>`:""}
+  <div class="small">Don't store card numbers, passwords or ID numbers here.</div><div class="small" id="bkSt"></div>
+  <div class="jact"><button class="btn pri" type="submit">Save</button><button class="btn" type="button" data-j="cancel">Cancel</button></div></form>`}
+function noteCard(n){return`<div class="jcard"><div class="small">${fmtTime(n.t)}${n.edited?" · edited":""}</div><div class="pre">${esc(n.text)}</div>
+  <div class="jact"><button class="lnk" data-j="edNt" data-id="${n.id}">Edit</button><button class="lnk" data-j="delNt" data-id="${n.id}">Delete</button></div></div>`}
+function noteForm(n){return`<form class="jform nform" data-id="${n?n.id:""}"><textarea name="text" rows="4" placeholder="What happened today, people you met, food, road conditions, tips for later…">${n?esc(n.text):""}</textarea>
+  <div class="jact"><button class="btn pri" type="submit">Save note</button><button class="btn" type="button" data-j="cancel">Cancel</button></div></form>`}
+
+function renderJournal(d){
+  const box=$("#journal");if(!box)return;THUMBS.forEach(u=>URL.revokeObjectURL(u));THUMBS=[];
+  const bk=jBk(d.id),nt=jNt(d.id),md=jMd(d.id);
+  const thumbs=md.map((m,i)=>{let u="";if(m.thumb){u=URL.createObjectURL(m.thumb);THUMBS.push(u)}
+    return`<button class="mthumb" data-j="view" data-i="${i}" title="${esc(m.caption||m.name||"")}">${u?`<img src="${u}" alt="">`:`<span>${m.type.startsWith("video")?"🎬":"🖼"}</span>`}${m.type.startsWith("video")?'<i class="play">▶</i>':""}</button>`}).join("");
+  const stay=bk.find(b=>b.type==="stay"&&b.status!=="cancelled");
+  const exn=jEx(d.id).length;box.innerHTML=B(`My journal${bk.length+nt.length+md.length+exn?` · ${[bk.length&&bk.length+" booking"+(bk.length>1?"s":""),exn&&inr(dayTotal(d.id))+" spent",nt.length&&nt.length+" note"+(nt.length>1?"s":""),md.length&&md.length+" photo/video"+(md.length>1?"s":"")].filter(Boolean).join(", ")}`:""}`,`
+   ${!JDB.ok?'<div class="warn">This browser blocked on-device storage for this file, so journal entries last only until you close the page. Open the file in Chrome to keep them.</div>':""}
+   <div class="jsub">Stays & bookings</div>${bk.map(bookingCard).join("")||'<div class="small">Nothing added yet. Add tonight\'s stay, jeep tickets, flights or permits.</div>'}
+   <div id="bkForm"></div><button class="btn" data-j="addBk">+ Add stay / booking</button>
+   ${expensesBlock(d)}
+   <div class="jsub">Notes</div>${nt.map(noteCard).join("")||'<div class="small">No notes yet.</div>'}
+   <div id="ntForm"></div><button class="btn" data-j="addNt">+ Add note</button>
+   <div class="jsub">Photos, videos & links</div><div class="mgrid">${thumbs}</div>${jLk(d.id).map(l=>linkCard(l,true)).join("")}<div id="lkForm"></div>
+   <div class="jact"><label class="btn">+ Add photos / videos<input type="file" id="mIn" accept="image/*,video/*" multiple hidden></label><button class="btn" data-j="addLk">+ Add social media link</button>
+   <label class="small"><input type="checkbox" id="keepOrig"${store.get("keepOrig")?" checked":""}> keep full-quality photos</label></div>
+   <div id="mStat" class="small"></div>
+   <div class="small">Saved only in this browser on this device. Use <a href="#journal">Bookings & journal</a> to make a backup.</div>`);
+  const hc=$("#stayChip");if(hc)hc.outerHTML=stay?`<span class="chip stay" id="stayChip">🏨 ${esc(stay.name)} · ${BSTAT[stay.status]}</span>`:`<span id="stayChip"></span>`;
+  $("#mIn").onchange=e=>addMedia(d,[...e.target.files]);
+  $("#keepOrig").onchange=e=>store.set("keepOrig",e.target.checked);
+}
+function refreshAfterChange(d){renderJournal(d);buildTree()}
+$("#pbody").addEventListener("click",async e=>{
+  const el=e.target.closest("[data-j]");if(!el||!el.closest("#journal"))return;
+  const d=DAYS.find(x=>x.id===selected);if(!d)return;const a=el.dataset.j,id=el.dataset.id;
+  if(a==="addBk"||a==="edBk"){const b=id?J.items.find(x=>x.id===id):null;$("#bkForm").innerHTML=bookingForm(d,b);const f=$("#bkForm form");
+    f.onsubmit=async ev=>{ev.preventDefault();const files=[...f.files.files];const fd=Object.fromEntries(new FormData(f));delete fd.files;fd.toEx=!!f.toEx.checked;if(fd.amt==="")delete fd.amt;else fd.amt=+fd.amt;
+      if(fd.status==="planned")fd.toEx=fd.toEx;const o=Object.assign(b||{id:uid(),day:d.id,kind:"booking",t:Date.now()},fd);await jPut("items",o);
+      store.set("exLast",Object.assign(store.get("exLast")||{},{cur:o.cur,mode:o.mode,by:o.by}));
+      await syncBookingExpense(Object.assign({},o,{toEx:o.toEx&&o.status!=="planned"}));if(files.length)await addAttachments(o,files,$("#bkSt"));refreshAfterChange(d)};
+    f.querySelector('[name="name"]').focus();if(id)el.closest(".jcard").style.display="none"}
+  else if(a==="addEx"||a==="edEx"){const e=id?J.items.find(x=>x.id===id):null;$("#exForm").innerHTML=expenseForm(e);const f=$("#exForm form");
+    f.onsubmit=ev=>{ev.preventDefault();saveExpenseFrom(f,e,d)};f.amount.focus();if(id)el.closest(".jcard").style.display="none"}
+  else if(a==="delEx"){if(confirmInline(el)){const ex=J.items.find(x=>x.id===id);await jDel("items",id);if(ex&&ex.bk){const bk=J.items.find(x=>x.id===ex.bk);if(bk){bk.toEx=false;await jPut("items",bk)}}refreshAfterChange(d)}}
+  else if(a==="addNt"||a==="edNt"){const n=id?J.items.find(x=>x.id===id):null;$("#ntForm").innerHTML=noteForm(n);const f=$("#ntForm form");
+    f.onsubmit=async ev=>{ev.preventDefault();const text=f.text.value.trim();if(!text)return;const o=n?Object.assign(n,{text,edited:Date.now()}):{id:uid(),day:d.id,kind:"note",t:Date.now(),text};await jPut("items",o);refreshAfterChange(d)};
+    f.text.focus();if(id)el.closest(".jcard").style.display="none"}
+  else if(a==="delBk"||a==="delNt"){if(confirmInline(el)){await jDel("items",id);if(a==="delBk"){if(J.items.some(x=>x.id==="ex-"+id))await jDel("items","ex-"+id);for(const m of jAt(id))await jDel("media",m.id)}refreshAfterChange(d)}}
+  else if(a==="addLk"||a==="edLk"){const l=id?J.items.find(x=>x.id===id):null;$("#lkForm").innerHTML=linkForm(l);const f=$("#lkForm form");
+    f.onsubmit=async ev=>{ev.preventDefault();const url=safeUrl(f.url.value);if(!url){$("#lkErr").textContent="Please paste a full web link starting with https://";return}
+      const o=Object.assign(l||{id:uid(),day:d.id,kind:"link",t:Date.now()},{url,title:f.title.value.trim(),who:f.who.value.trim()});await jPut("items",o);refreshAfterChange(d)};
+    f.url.focus();if(id)el.closest(".lcard").style.display="none";$("#lkForm").scrollIntoView({block:"center",behavior:"smooth"})}
+  else if(a==="pasteLk"){try{const t=await navigator.clipboard.readText();const m=t&&t.match(/https?:\/\/\S+/);if(m)$("#lkForm form").url.value=m[0];else $("#lkErr").textContent="No link found on the clipboard."}catch(e){$("#lkErr").textContent="Your browser blocked clipboard access. Long-press the box and choose Paste."}}
+  else if(a==="delLk"){if(confirmInline(el)){await jDel("items",id);refreshAfterChange(d)}}
+  else if(a==="cancel")renderJournal(d);
+  else if(a==="view")openLightbox(d,+el.dataset.i);
+});
+// two-tap delete (avoids browser confirm dialogs)
+function confirmInline(el,label){if(el.dataset.armed){return true}el.dataset.armed=1;const t=el.textContent;el.textContent=label||"Tap again to delete";el.classList.add("danger");setTimeout(()=>{if(el.isConnected){delete el.dataset.armed;el.textContent=t;el.classList.remove("danger")}},3000);return false}
+
+// ---- media ----
+function loadImg(blob){return new Promise((res,rej)=>{const u=URL.createObjectURL(blob);const im=new Image();im.onload=()=>{res([im,u])};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("decode"))};im.src=u})}
+async function scaleImage(blob,max,q){const[im,u]=await loadImg(blob);try{const s=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);
+  c.getContext("2d").drawImage(im,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,"image/jpeg",q))}finally{URL.revokeObjectURL(u)}}
+function videoThumb(file){return new Promise(res=>{const v=document.createElement("video");const u=URL.createObjectURL(file);let done=false;const fin=b=>{if(done)return;done=true;URL.revokeObjectURL(u);res(b)};
+  v.muted=true;v.playsInline=true;v.preload="metadata";v.src=u;setTimeout(()=>fin(null),8000);
+  v.onloadeddata=()=>{try{v.currentTime=Math.min(1,(v.duration||2)/2)}catch(e){fin(null)}};
+  v.onseeked=()=>{try{const s=360/Math.max(v.videoWidth,v.videoHeight);const c=document.createElement("canvas");c.width=Math.round(v.videoWidth*s)||360;c.height=Math.round(v.videoHeight*s)||240;c.getContext("2d").drawImage(v,0,0,c.width,c.height);c.toBlob(b=>fin(b),"image/jpeg",.75)}catch(e){fin(null)}};
+  v.onerror=()=>fin(null)})}
+async function addMedia(d,files){
+  const st=$("#mStat");let ok=0,fail=0;const keep=store.get("keepOrig");
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  for(let i=0;i<files.length;i++){const f=files[i];if(st)st.textContent=`Saving ${i+1} of ${files.length}…`;
+    try{let blob=f,thumb=null;const isImg=f.type.startsWith("image/"),isVid=f.type.startsWith("video/");
+      if(!isImg&&!isVid){fail++;continue}
+      if(isImg){try{if(!keep){const c=await scaleImage(f,2048,.85);if(c&&c.size<f.size)blob=c}thumb=await scaleImage(f,360,.75)}catch(e){/* undecodable (e.g. HEIC): keep original */}}
+      else thumb=await videoThumb(f);
+      if(isVid&&f.size>300*1048576&&st)st.textContent=`Large video (${fmtSize(f.size)}) – saving may take a while…`;
+      await jPut("media",{id:uid(),day:d.id,type:blob.type||f.type,name:f.name,size:blob.size,blob,thumb,caption:"",t:f.lastModified||Date.now(),added:Date.now()});ok++}
+    catch(e){fail++;if(String(e&&e.name).includes("Quota")&&st){st.textContent="Storage is full on this device. Free some space or keep fewer/smaller videos.";break}}}
+  if(selected===d.id){renderJournal(d);buildTree();const s2=$("#mStat");if(s2)s2.textContent=`Added ${ok}${fail?`, ${fail} could not be saved`:""}.`}
+}
+// ---- lightbox ----
+let LB=null;
+function openLightbox(d,i){
+  const list=jMd(d.id);if(!list.length)return;i=(i+list.length)%list.length;const m=list[i];
+  if(!LB){LB=document.createElement("div");LB.id="lb";document.body.appendChild(LB);
+    document.addEventListener("keydown",e=>{if(!LB.classList.contains("open"))return;if(e.key==="Escape")closeLB();if(e.key==="ArrowRight")LB.querySelector("[data-n]").click();if(e.key==="ArrowLeft")LB.querySelector("[data-p]").click()})}
+  if(LB.dataset.url)URL.revokeObjectURL(LB.dataset.url);
+  const u=URL.createObjectURL(m.blob);LB.dataset.url=u;
+  LB.innerHTML=`<div class="lbtop"><span>${i+1} / ${list.length} · ${fmtTime(m.t)} · ${fmtSize(m.size)}</span><button class="btn" data-x>✕</button></div>
+   <div class="lbmedia">${m.type.startsWith("video")?`<video src="${u}" controls playsinline></video>`:`<img src="${u}" alt="">`}</div>
+   <div class="lbbar"><button class="btn" data-p>‹</button><input class="cap" value="${esc(m.caption||"")}" placeholder="Add a caption…"><button class="btn" data-n>›</button></div>
+   <div class="lbbar"><a class="btn" href="${u}" download="${esc(m.name||("nepal-"+m.id))}">Download</a><button class="btn" data-del>Delete</button></div>`;
+  LB.classList.add("open");
+  LB.querySelector("[data-x]").onclick=closeLB;
+  LB.querySelector("[data-p]").onclick=()=>openLightbox(d,i-1);LB.querySelector("[data-n]").onclick=()=>openLightbox(d,i+1);
+  LB.querySelector(".cap").onchange=async e=>{m.caption=e.target.value;await jPut("media",m)};
+  LB.querySelector("[data-del]").onclick=async e=>{if(!confirmInline(e.target))return;await jDel("media",m.id);if(jMd(d.id).length)openLightbox(d,i);else closeLB();renderJournal(d);buildTree()};
+}
+function closeLB(){if(!LB)return;LB.classList.remove("open");LB.innerHTML="";if(LB.dataset.url){URL.revokeObjectURL(LB.dataset.url);delete LB.dataset.url}}
+
+// ---- journal overview page, backup & restore ----
+async function openJournalPage(){
+  const rows=DAYS.map(d=>{const bk=jBk(d.id);const n=jNt(d.id).length,m=jMd(d.id).length;
+    return`<tr><td data-l="${fmtDate(d.date,{weekday:"short",day:"numeric",month:"short"})} · 🌙 ${esc(d.night)}"><a href="#${d.id}" style="color:inherit;font-weight:600">${esc(d.title)}</a></td>
+     <td data-l="Bookings">${bk.length?bk.map(b=>`<div>${(BTYPES[b.type]||"").split(" ")[0]} <b>${esc(b.name||"(no name)")}</b> <span class="bst bst-${b.status}">${BSTAT[b.status]}</span>${b.phone?` · <a href="tel:${esc(b.phone.replace(/[^+\d]/g,""))}">${esc(b.phone)}</a>`:""}</div>`).join(""):(d.nightKey!=="blr"?'<span class="small" style="color:#c0763a">No stay added</span>':"–")}</td>
+     <td data-l="Journal">${n||m||jEx(d.id).length||jLk(d.id).length?`${n?`📝 ${n} `:""}${m?`📷 ${m} `:""}${jLk(d.id).length?`🔗 ${jLk(d.id).length} `:""}${jEx(d.id).length?`💰 ${inr(dayTotal(d.id))}`:""}`:'<span class="small">–</span>'}</td></tr>`}).join("");
+  let est="";try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();est=`Storage used by this page: ${fmtSize(e.usage||0)}${e.quota?` of about ${fmtSize(e.quota)} available`:""}.`}}catch(e){}
+  const mb=J.media.reduce((s,m)=>s+(m.size||0),0);
+  $("#pbody").innerHTML=`<div class="ph"><div class="kicker">Toolkit</div><h2>Bookings & journal</h2>
+   <div class="chips"><span class="chip">🏨 ${J.items.filter(x=>x.kind==="booking").length} bookings</span><span class="chip">📝 ${J.items.filter(x=>x.kind==="note").length} notes</span><span class="chip">📷 ${J.media.length} photos/videos · ${fmtSize(mb)}</span></div></div>
+   <div class="sec">${B("Stays & bookings by night",`<table class="wx"><tr class="hd"><th>Day</th><th>Bookings</th><th>Journal</th></tr>${rows}</table><div class="small">To add something, open a day and use “My journal”.</div>`)}
+   ${B("Backup & restore",`<ul><li>Journal data is stored <b>only in this browser on this device</b>. Clearing browser data or uninstalling the browser deletes it.</li>
+     <li><b>Text backup</b>: bookings, notes and expenses. It's small, so make one after each update and keep it in Drive or email.</li>
+     <li><b>Full backup</b>: bookings, notes, expenses, photos and videos. It can be large, so do it on Wi-Fi when you're back in Pokhara or Kathmandu.</li>
+     <li><b>Restore</b> merges a backup into this browser. Use it to move your journal to another device or browser.</li></ul>
+     <div class="jact"><button class="btn" id="bkText">Download text backup</button><button class="btn" id="bkFull">Download full backup</button><label class="btn">Restore from backup<input type="file" id="bkIn" accept=".json,application/json" hidden></label></div>
+     <div class="small">${ENC.stored()?`🔒 Backups are encrypted with your trip passphrase (key code ${esc(ENC.stored().kc)}).`:`Backups aren't encrypted. Turn on a trip passphrase on the <a href="#sync">Sync</a> page to lock them.`}</div><div id="bkStat" class="small"></div><div class="small">${est}</div>
+     ${!JDB.ok?'<div class="warn">On-device storage is unavailable in this browser for local files, so entries won\'t survive a reload. Chrome on Android or desktop works best.</div>':""}`)}</div>`;
+  $("#bkText").onclick=()=>exportJournal(false);$("#bkFull").onclick=()=>exportJournal(true);
+  $("#bkIn").onchange=e=>importJournal(e.target.files[0]);
+}
+const blobToDataURL=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(b)});
+async function exportJournal(full){
+  const st=$("#bkStat");const parts=[`{"app":"nepal26-journal","v":1,"exported":${JSON.stringify(new Date().toISOString())},"items":${JSON.stringify(J.items)},"media":[`];
+  if(full){for(let i=0;i<J.media.length;i++){const m=J.media[i];if(st)st.textContent=`Packing ${i+1} of ${J.media.length}…`;
+    const o={id:m.id,day:m.day,doc:m.doc,att:m.att,type:m.type,name:m.name,size:m.size,caption:m.caption,t:m.t,added:m.added,u:m.u,data:await blobToDataURL(m.blob),thumb:m.thumb?await blobToDataURL(m.thumb):null};
+    parts.push((i?",":"")+JSON.stringify(o))}}
+  parts.push("]}");if(ENC.stored()&&st)st.textContent="Encrypting…";const blob=await ENC.encryptBlob(new Blob(parts,{type:"application/json"}),"backup");
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`nepal-trip-journal-${full?"full":"text"}-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);if(st)st.textContent=`${ENC.stored()?"🔒 Encrypted backup":"Backup"} ready (${fmtSize(blob.size)}). Check your Downloads folder.`;
+}
+async function importJournal(file){const st=$("#bkStat");if(!file)return;
+  try{st.textContent="Reading backup…";const j=(await openMaybeEncrypted(JSON.parse(await file.text()),st)).data;if(j.app!=="nepal26-journal"&&j.app!=="nepal26-sync")throw new Error("This doesn't look like a trip journal backup.");
+    const r=await mergeIn(j.app==="nepal26-sync"?j:{items:j.items,media:j.media,tombs:{}},(i,n)=>st.textContent=`Restoring media ${i} of ${n}…`);
+    buildTree();await openJournalPage();$("#bkStat").textContent=`Restored: ${r.added} new, ${r.updated} updated, ${r.media} photos/videos.`}
+  catch(e){st.textContent="Restore failed: "+(e.message||e)}}
+
+// ---------------- expenses ----------------
+const ECAT={stay:"🏨 Stay",food:"🍲 Food & drinks",transport:"🚙 Transport",flight:"✈️ Flights",permit:"🪪 Permits & fees",guide:"🧭 Guide / porter",activity:"🎟 Activities & entry",shopping:"🛍 Shopping",comms:"📶 SIM / Wi-Fi / charging",tips:"🙏 Tips & donations",other:"📌 Other"};
+const EMODE={cash:"Cash",upi:"UPI",card:"Card",other:"Other"};
+const CUR=["NPR","INR","USD"];
+function rates(){return Object.assign({NPR:0.625,INR:1,USD:88},store.get("rates")||{})} // INR per 1 unit
+const toINR=(amt,cur)=>(+amt||0)*(rates()[cur]||1);
+const inr=v=>"₹"+Math.round(v).toLocaleString("en-IN");
+const money=(v,c)=>(c==="INR"?"₹":c==="USD"?"$":"NPR ")+(+v).toLocaleString("en-IN",{maximumFractionDigits:2});
+const jEx=day=>J.items.filter(x=>x.kind==="expense"&&(day==null||x.day===day)).sort((a,b)=>a.t-b.t);
+const dayTotal=day=>jEx(day).reduce((s,e)=>s+toINR(e.amount,e.cur),0);
+function expenseRow(e){return`<div class="jcard exrow"><div class="jrow"><span>${(ECAT[e.cat]||"📌").split(" ")[0]} ${esc(e.desc||(ECAT[e.cat]||"").replace(/^\S+\s/,""))}</span><b>${money(e.amount,e.cur)}</b></div>
+  <div class="small">${esc((ECAT[e.cat]||"").replace(/^\S+\s/,""))}${e.mode?` · ${EMODE[e.mode]}`:""}${e.by?` · paid by ${esc(e.by)}`:""}${e.cur!=="INR"?` · ≈ ${inr(toINR(e.amount,e.cur))}`:""}
+  ${e.bk?" · 🎫 from booking":""}<span class="jact" style="display:inline-flex;margin:0 0 0 6px"><button class="lnk" data-j="${e.bk?"edBk":"edEx"}" data-id="${e.bk||e.id}">Edit</button><button class="lnk" data-j="delEx" data-id="${e.id}">Delete</button></span></div></div>`}
+function expenseForm(e){const last=store.get("exLast")||{cur:"NPR",mode:"cash",by:""};e=e||{cur:last.cur,mode:last.mode,by:last.by,cat:"food"};
+  return`<form class="jform exform" data-id="${e.id||""}">
+  <div class="g2"><label>Amount<input name="amount" type="number" inputmode="decimal" step="any" min="0" required value="${e.amount!=null?esc(e.amount):""}" placeholder="0"></label>
+  <label>Currency<select name="cur">${CUR.map(c=>`<option${e.cur===c?" selected":""}>${c}</option>`).join("")}</select></label></div>
+  <div class="g2"><label>Category<select name="cat">${Object.entries(ECAT).map(([k,v])=>`<option value="${k}"${e.cat===k?" selected":""}>${v}</option>`).join("")}</select></label>
+  <label>Paid with<select name="mode">${Object.entries(EMODE).map(([k,v])=>`<option value="${k}"${e.mode===k?" selected":""}>${v}</option>`).join("")}</select></label></div>
+  <label>What for<input name="desc" value="${esc(e.desc||"")}" placeholder="e.g. Dinner dal bhat ×2, jeep seats"></label>
+  <label>Paid by (optional, for groups)<input name="by" value="${esc(e.by||"")}" placeholder="e.g. Aniruddha"></label>
+  <div class="jact"><button class="btn pri" type="submit">Save expense</button><button class="btn" type="button" data-j="cancel">Cancel</button></div></form>`}
+function expensesBlock(d){const ex=jEx(d.id);const tot=dayTotal(d.id);const npr=ex.filter(e=>e.cur==="NPR").reduce((s,e)=>s+(+e.amount||0),0);
+  return`<div class="jsub">Expenses${ex.length?` · <span class="extot">${inr(tot)}</span>${npr?` <span class="small">(incl. NPR ${Math.round(npr).toLocaleString("en-IN")})</span>`:""}`:""}</div>
+   ${ex.map(expenseRow).join("")||'<div class="small">No expenses logged for this day.</div>'}
+   <div id="exForm"></div><div class="jact"><button class="btn" data-j="addEx">+ Add expense</button><a class="small" href="#expenses">Trip totals & budget ›</a></div>`}
+async function saveExpenseFrom(f,e,d){const fd=Object.fromEntries(new FormData(f));fd.amount=+fd.amount;if(!(fd.amount>=0))return;
+  store.set("exLast",{cur:fd.cur,mode:fd.mode,by:fd.by});
+  const o=Object.assign(e||{id:uid(),day:d.id,kind:"expense",t:Date.now()},fd);o.u=Date.now();await jPut("items",o);refreshAfterChange(d)}
+
+function bars(rows,max){return rows.map(r=>`<div class="bar"><div class="bl">${r.l}</div><div class="bt"><div class="bf" style="width:${max&&r.v?Math.max(1,r.v/max*100):0}%;${r.c?`background:${r.c}`:""}"></div></div><div class="bv">${inr(r.v)}</div></div>`).join("")}
+async function openExpensesPage(){
+  const ex=jEx();const R=rates();const tot=ex.reduce((s,e)=>s+toINR(e.amount,e.cur),0);
+  const budget=+store.get("budget")||0;const daysWith=new Set(ex.map(e=>e.day)).size;
+  const group=(key,lab)=>{const m={};ex.forEach(e=>{const k=key(e)||"–";m[k]=(m[k]||0)+toINR(e.amount,e.cur)});return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({l:lab?lab(k):esc(k),v}))};
+  const cats=group(e=>e.cat,k=>ECAT[k]||k);const modes=group(e=>e.mode,k=>EMODE[k]||k);const payers=group(e=>e.by);
+  const byDay=DAYS.map(d=>({l:`<a href="#${d.id}">${fmtDate(d.date,{day:"numeric",month:"short"})}</a>`,v:dayTotal(d.id),c:PHASES.find(p=>p.id===d.ph).col}));
+  const maxDay=Math.max(0,...byDay.map(r=>r.v));
+  const phases=PHASES.map(p=>({l:esc(p.name),v:DAYS.filter(d=>d.ph===p.id).reduce((s,d)=>s+dayTotal(d.id),0),c:p.col}));
+  const cashNPR=ex.filter(e=>e.mode==="cash"&&e.cur==="NPR").reduce((s,e)=>s+(+e.amount||0),0);
+  const pct=budget?Math.min(100,tot/budget*100):0;
+  $("#pbody").innerHTML=`<div class="ph"><div class="kicker">Toolkit</div><h2>Expenses & budget</h2>
+   <div class="chips"><span class="chip">Total ${inr(tot)}</span><span class="chip">${ex.length} expenses</span><span class="chip">${daysWith?`Avg ${inr(tot/daysWith)} per day logged`:"No days logged yet"}</span>${cashNPR?`<span class="chip">Cash spent NPR ${Math.round(cashNPR).toLocaleString("en-IN")}</span>`:""}</div></div>
+   <div class="sec">
+   ${B("Budget",`<div class="jact"><label class="small">Trip budget (₹)&nbsp;<input id="budgetIn" type="number" inputmode="numeric" min="0" step="500" value="${budget||""}" placeholder="e.g. 60000" style="width:130px"></label></div>
+     ${budget?`<div class="budget"><div class="bt"><div class="bf" style="width:${pct}%;background:${tot>budget?"#c62828":pct>85?"#e09b2d":"#4a7c3f"}"></div></div>
+     <div class="small">${inr(tot)} of ${inr(budget)} spent (${Math.round(tot/budget*100)}%) · ${tot<=budget?`${inr(budget-tot)} left`:`<b style="color:#c62828">${inr(tot-budget)} over budget</b>`}</div></div>`:'<div class="small">Set a budget to track how much you have left.</div>'}`)}
+   ${B("By category",ex.length?bars(cats,cats[0]?cats[0].v:0):'<div class="small">No expenses yet. Add them from each day\'s journal.</div>')}
+   ${B("By day",bars(byDay,maxDay)+'<div class="small">Tap a date to open that day.</div>')}
+   ${B("By part of the trip",bars(phases,Math.max(0,...phases.map(p=>p.v))))}
+   ${ex.length?B("By payment method",bars(modes,modes[0].v)):""}
+   ${payers.length>1||(payers.length===1&&payers[0].l!=="–")?B("Who paid (for settling up)",bars(payers,payers[0].v)+'<div class="small">Each person\'s share of an equal split is '+inr(tot/Math.max(1,payers.filter(p=>p.l!=="–").length))+' if everyone listed shared every cost.</div>'):""}
+   ${B("Exchange rates used for totals",`<div class="g3">${CUR.filter(c=>c!=="INR").map(c=>`<label class="small">1 ${c} = ₹ <input type="number" step="any" min="0" data-rate="${c}" value="${R[c]}" style="width:90px"></label>`).join("")}</div>
+     <div class="small">NPR is pegged at about 1.6 NPR per ₹1 (₹0.625 per NPR). The USD rate is a placeholder: set today's rate.</div>`)}
+   ${B("Export",`<div class="jact"><button class="btn" id="exCsv">Download expenses (CSV for Excel / Sheets)</button></div><div class="small">Expenses are also included in the journal backups on the <a href="#journal">Bookings & journal</a> page.</div>`)}
+   </div>`;
+  $("#budgetIn").onchange=e=>{store.set("budget",+e.target.value||0);store.set("settingsU",Date.now());GD.touch();openExpensesPage()};
+  document.querySelectorAll("[data-rate]").forEach(i=>i.onchange=()=>{const r=Object.assign({},store.get("rates")||{});r[i.dataset.rate]=+i.value||rates()[i.dataset.rate];store.set("rates",r);store.set("settingsU",Date.now());GD.touch();openExpensesPage();buildTree()});
+  $("#exCsv").onclick=()=>{const q=s=>`"${String(s==null?"":s).replace(/"/g,'""')}"`;
+    const rows=[["Date","Day","Category","Description","Amount","Currency","Amount (INR)","Paid with","Paid by"].map(q).join(",")];
+    ex.forEach(e=>{const d=DAYS.find(x=>x.id===e.day)||{};rows.push([d.date,d.title,(ECAT[e.cat]||"").replace(/^\S+\s/,""),e.desc,e.amount,e.cur,Math.round(toINR(e.amount,e.cur)),EMODE[e.mode]||"",e.by].map(q).join(","))});
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+rows.join("\r\n")],{type:"text/csv"}));a.download=`nepal-trip-expenses-${new Date().toISOString().slice(0,10)}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000)};
+}
+
+// ---------------- shareable trip summary ----------------
+async function summaryMapSVG(){
+  const W=900,H=560,pad=50;const lines=[];const fitPts=[];let km=0;
+  for(const d of DAYS)for(let i=0;i<d.segs.length;i++){const s=d.segs[i];const r=await getRoute(d.id,i,s,false);lines.push({pts:r.pts,m:s.m,approx:r.approx});
+    if(s.m!=="flight")km+=r.km||0;if(!s.p.includes("blr"))s.p.forEach(k=>fitPts.push(ll(k)))}
+  let z=3,c=[28,84];for(let zz=12;zz>=3;zz--){let x0=1e12,y0=1e12,x1=-1e12,y1=-1e12;for(const p of fitPts){const[x,y]=px(p[0],p[1],zz);x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}
+    if(x1-x0<=W-2*pad&&y1-y0<=H-2*pad){z=zz;c=[(x0+x1)/2,(y0+y1)/2];break}}
+  const ox=c[0]-W/2,oy=c[1]-H/2;const P=(la,lo)=>{const[x,y]=px(la,lo,z);return(x-ox).toFixed(1)+","+(y-oy).toFixed(1)};
+  const path=pts=>pts.map((p,i)=>(i?"L":"M")+P(p[0],p[1])).join("");
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="smap" xmlns="http://www.w3.org/2000/svg"><rect width="${W}" height="${H}" class="sea"/>`;
+  s+=`<path d="${path(NEPAL)}Z" class="land"/>`;
+  RIVERS.forEach(r=>s+=`<path d="${path(r.map(x=>typeof x==="string"?ll(x):x))}" class="river"/>`);
+  s+=`<path d="${path(PHEWA)}Z" class="lake"/>`;
+  const C={car:"#d2452b",foot:"#2e7d32",flight:"#5b5bd6"};
+  lines.forEach(l=>s+=`<path d="${path(l.pts)}" fill="none" stroke="${C[l.m]}" stroke-width="${l.m==="foot"?3.5:3}" stroke-linecap="round" stroke-linejoin="round" ${l.m==="flight"?'stroke-dasharray="8 6"':l.approx?'stroke-dasharray="2 5"':""}/>`);
+  PEAKS.filter(p=>["Annapurna I","Dhaulagiri I","Machhapuchhre","Manaslu"].includes(p.n)).forEach(p=>{const[x,y]=P(p.lat,p.lon).split(",");s+=`<path d="M${x},${y-7}L${+x+6},${+y+4}L${x-6},${+y+4}Z" class="peak"/><text x="${+x+8}" y="${+y+4}" class="pl">${esc(p.n)}</text>`});
+  ["gkp","sun","pkr","jom","kag","mukt","ghandruk","chh","abc","jhinu","thamel"].forEach(k=>{const[x,y]=P(PL[k].lat,PL[k].lon).split(",");s+=`<circle cx="${x}" cy="${y}" r="6" class="stop"/>`;
+    if(["gkp","pkr","jom","mukt","abc","thamel","sun"].includes(k))s+=`<text x="${+x+8}" y="${+y+4}" class="sl">${esc(PL[k].n.split(" (")[0].split(" /")[0])}</text>`});
+  return{svg:s+"</svg>",km}}
+
+function openSummaryPage(){
+  const PM=J.media.filter(m=>!m.doc);const nm=PM.length,ni=PM.filter(m=>m.type.startsWith("image")).length,nv=nm-ni;const vsz=PM.filter(m=>!m.type.startsWith("image")).reduce((s,m)=>s+(m.size||0),0);
+  const o=Object.assign({title:"Our Nepal trip · Dec 2026 – Jan 2027",links:true,notes:true,photos:true,psize:"1280",videos:false,expenses:true,payers:false,bookings:true,contacts:false,plan:true},store.get("sumOpts")||{});
+  const cb=(k,l,dis)=>`<label class="opt"><input type="checkbox" data-o="${k}"${o[k]?" checked":""}${dis?" disabled":""}> ${l}</label>`;
+  $("#pbody").innerHTML=`<div class="ph"><div class="kicker">Toolkit</div><h2>Trip summary (shareable)</h2>
+   <div class="small">Creates one stand-alone web page with your route map, altitude profile, day-by-day story, notes, photos and expenses. Anyone can open it on any phone or computer without internet or this planner. Share it over WhatsApp, Drive or email, or print it to PDF.</div></div>
+   <div class="sec">${B("What to include",`
+    <label class="opt col">Title<input id="sTitle" value="${esc(o.title)}"></label>
+    ${cb("notes","📝 Notes")}
+    ${cb("photos",`📷 Photos (${ni})`)} <label class="opt">size <select data-o="psize"><option value="800"${o.psize==="800"?" selected":""}>Small (fast to send)</option><option value="1280"${o.psize==="1280"?" selected":""}>Standard</option><option value="1920"${o.psize==="1920"?" selected":""}>Large</option></select></label>
+    ${cb("videos",`🎬 Videos (${nv}${nv?`, ${fmtSize(vsz)}`:""}): makes the file much bigger`)}
+    ${cb("links",`🔗 Social media links (${J.items.filter(x=>x.kind==="link").length})`)}
+    ${cb("expenses","💰 Expense summary")}${cb("payers","👥 Who paid what (per-person amounts)")}
+    ${cb("bookings","🏨 Where we stayed (names only)")}${cb("contacts","📞 Booking refs and phone numbers")}
+    ${cb("plan","🗺 Include planned days with no journal entries")}`)}
+   <div class="jact"><button class="btn pri" id="sGen">Generate summary</button></div>
+   <div id="sStat" class="small"></div><div id="sOut"></div>
+   <div class="small" style="margin-top:10px">The summary is a snapshot. Generate it again after adding more to your journal. Email attachments are usually limited to about 25 MB, so choose small photos or leave videos out for email.</div></div>`;
+  const save=()=>{const n={title:$("#sTitle").value};document.querySelectorAll("[data-o]").forEach(i=>n[i.dataset.o]=i.type==="checkbox"?i.checked:i.value);store.set("sumOpts",n);return n};
+  $("#pbody").querySelectorAll("[data-o],#sTitle").forEach(i=>i.onchange=save);
+  $("#sGen").onclick=async()=>{const btn=$("#sGen");btn.disabled=true;try{await generateSummary(save())}catch(e){$("#sStat").textContent="Could not create the summary: "+(e.message||e)}btn.disabled=false};
+}
+
+async function generateSummary(o){
+  const st=$("#sStat"),out=$("#sOut");out.innerHTML="";st.textContent="Building map and timeline…";
+  const{svg,km}=await summaryMapSVG();
+  const ex=jEx();const tot=ex.reduce((s,e)=>s+toINR(e.amount,e.cur),0);
+  const imgs=J.media.filter(m=>!m.doc&&m.type.startsWith("image")),vids=J.media.filter(m=>!m.doc&&!m.type.startsWith("image"));
+  const sz=+o.psize||1280;const parts=[];let done=0;const totalMedia=(o.photos?imgs.length:0)+(o.videos?vids.length:0);
+  const maxAlt=Math.max(...DAYS.map(d=>PL[d.nightKey].e));
+  const head=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(o.title)}</title><style>
+:root{--bg:#f7f4ef;--ink:#23282c;--mut:#6b7280;--card:#fff;--line:#e3dccf;--acc:#b5532a}
+@media (prefers-color-scheme:dark){:root{--bg:#14181b;--ink:#e6e2da;--mut:#9aa3ad;--card:#1f262b;--line:#333c43;--acc:#e8835a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+.hero{background:linear-gradient(135deg,#2f3a3f,#4a7c3f);color:#fff;border-radius:18px;padding:26px 22px;margin-bottom:18px}
+.hero h1{margin:0 0 4px;font-size:clamp(22px,5vw,32px);line-height:1.2}.hero .sub{opacity:.85}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:16px}
+.stat{background:rgba(255,255,255,.14);border-radius:12px;padding:10px 12px}.stat b{display:block;font-size:20px}.stat span{font-size:12px;opacity:.85}
+h2{font-size:20px;margin:28px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.smap{width:100%;height:auto;border-radius:12px;display:block}.smap .sea{fill:#efe9dc}.smap .land{fill:#f9f5ec;stroke:#a8987a;stroke-width:1.2;stroke-dasharray:5 3}
+.smap .river{fill:none;stroke:#7fb2d9;stroke-width:2}.smap .lake{fill:#9cc7e8}.smap .peak{fill:#fff;stroke:#556;stroke-width:1.5}
+.smap text{font:600 17px system-ui,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px}.smap .pl{fill:#445;font-weight:500}.smap .sl{fill:#222}.smap .stop{fill:#fff;stroke:#22272b;stroke-width:2}
+@media (prefers-color-scheme:dark){.smap .sea{fill:#1b2125}.smap .land{fill:#202a2e;stroke:#6f6656}.smap .river{stroke:#3d77a5}.smap .lake{fill:#2b5a7e}.smap .peak{fill:#1b2024;stroke:#aab4be}.smap text{stroke:#14181b}.smap .pl{fill:#c3ccd4}.smap .sl{fill:#e6e2da}.smap .stop{fill:#1b2024;stroke:#e6e2da}.altchart line{stroke:#2c3439}.altchart circle{fill:#1f262b}}
+.legend{font-size:12px;color:var(--mut);display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}.legend i{display:inline-block;width:20px;border-top:3px solid;vertical-align:middle;margin-right:4px}
+.altchart text{font-size:10px;fill:var(--mut)}
+.day{position:relative;padding-left:22px;margin:0 0 6px;border-left:3px solid var(--line)}
+.day:before{content:"";position:absolute;left:-9px;top:20px;width:15px;height:15px;border-radius:50%;background:var(--pc,#888);border:3px solid var(--bg)}
+.dh .dn{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--pc,#888)}
+.dh h3{margin:2px 0 4px;font-size:18px;line-height:1.3}.meta{font-size:13px;color:var(--mut)}
+.plan{opacity:.75}.plan .card{padding:8px 14px}
+.note{white-space:pre-wrap;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:10px}
+figure{margin:0;background:var(--bg);border-radius:10px;overflow:hidden}figure img,figure video{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;cursor:zoom-in;background:#000}
+figcaption{font-size:12px;padding:5px 8px;color:var(--mut)}
+.bar{display:grid;grid-template-columns:minmax(110px,35%) 1fr auto;gap:8px;align-items:center;margin:6px 0;font-size:14px}.bt{height:12px;background:var(--line);border-radius:99px;overflow:hidden}.bf{height:100%;background:var(--acc);border-radius:99px}.bv{min-width:80px;text-align:right;font-variant-numeric:tabular-nums}
+.tot{font-size:26px;font-weight:700;color:var(--acc)}
+.lcard{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px;margin:8px 0;background:var(--card)}.lcard a{color:inherit;text-decoration:none}.lthumb{position:relative;flex:0 0 96px;height:60px;border-radius:8px;overflow:hidden;background:var(--lc);display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff}.lthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.lthumb img+span{position:relative;font-size:16px;background:rgba(0,0,0,.55);border-radius:99px;padding:2px 7px}.lbody{min-width:0}.lbody b{display:block;overflow:hidden;text-overflow:ellipsis}.small{font-size:12px;color:var(--mut)}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:9;flex-direction:column;padding:12px}#lb.on{display:flex}#lb img{max-width:100%;max-height:85vh;object-fit:contain}#lb p{color:#ddd;margin:8px 0 0;font-size:14px;text-align:center}
+#lb button{position:fixed;top:10px;right:10px;font-size:20px;background:#333;color:#fff;border:0;border-radius:99px;width:42px;height:42px}
+footer{color:var(--mut);font-size:12px;text-align:center;margin-top:30px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}figure img{aspect-ratio:auto;max-height:240px}#lb{display:none}.day{break-inside:avoid}}
+</style></head><body><div class="wrap">`;
+  parts.push(head);
+  const nightsCount=DAYS.filter(d=>d.nightKey!=="blr").length;
+  parts.push(`<div class="hero"><h1>${esc(o.title)}</h1><div class="sub">${fmtDate(DAYS[0].date)} – ${fmtDate(DAYS[DAYS.length-1].date)} · Bengaluru → Gorakhpur → Lower Mustang → Annapurna Base Camp → Kathmandu</div>
+   <div class="stats"><div class="stat"><b>${DAYS.length}</b><span>days</span></div><div class="stat"><b>${nightsCount}</b><span>nights in Nepal & India</span></div>
+   <div class="stat"><b>${maxAlt.toLocaleString("en-IN")} m</b><span>highest night (ABC)</span></div><div class="stat"><b>~${Math.round(km).toLocaleString("en-IN")} km</b><span>by road & on foot</span></div>
+   ${o.photos||o.videos?`<div class="stat"><b>${(o.photos?imgs.length:0)+(o.videos?vids.length:0)}</b><span>photos & videos</span></div>`:""}
+   ${o.expenses&&ex.length?`<div class="stat"><b>${inr(tot)}</b><span>total spent</span></div>`:""}</div></div>`);
+  parts.push(`<h2>The route</h2><div class="card">${svg}<div class="legend"><span><i style="border-color:#d2452b"></i>Road / jeep</span><span><i style="border-color:#2e7d32"></i>Trek</span><span><i style="border-color:#5b5bd6;border-top-style:dashed"></i>Flight</span><span>Schematic sketch; distances approximate</span></div></div>
+   <h2>Altitude, night by night</h2><div class="card">${altChart()}</div>`);
+  if(o.expenses&&ex.length){
+    const g=(key,lab)=>{const m={};ex.forEach(e=>{const k=key(e)||"–";m[k]=(m[k]||0)+toINR(e.amount,e.cur)});return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({l:lab?lab(k):esc(k),v}))};
+    const sb=rows=>rows.map(r=>`<div class="bar"><div>${r.l}</div><div class="bt"><div class="bf" style="width:${rows[0].v?r.v/rows[0].v*100:0}%"></div></div><div class="bv">${inr(r.v)}</div></div>`).join("");
+    const days=new Set(ex.map(e=>e.day)).size;
+    parts.push(`<h2>What it cost</h2><div class="card"><div class="tot">${inr(tot)}</div><div class="meta">${ex.length} expenses over ${days} day${days>1?"s":""} · about ${inr(tot/Math.max(1,days))} per day · converted at ₹${rates().NPR} per NPR</div>
+     <h3 style="font-size:15px;margin:14px 0 4px">By category</h3>${sb(g(e=>e.cat,k=>ECAT[k]||k))}
+     <h3 style="font-size:15px;margin:14px 0 4px">By part of the trip</h3>${sb(PHASES.map(p=>({l:esc(p.name),v:DAYS.filter(d=>d.ph===p.id).reduce((s,d)=>s+dayTotal(d.id),0)})).sort((a,b)=>b.v-a.v))}
+     ${o.payers?`<h3 style="font-size:15px;margin:14px 0 4px">Who paid</h3>${sb(g(e=>e.by))}`:""}</div>`)}
+  parts.push(`<h2>Day by day</h2>`);
+  for(let i=0;i<DAYS.length;i++){const d=DAYS[i];const ph=PHASES.find(p=>p.id===d.ph);
+    const nt=o.notes?jNt(d.id):[],md=J.media.filter(m=>m.day===d.id&&!m.doc&&((o.photos&&m.type.startsWith("image"))||(o.videos&&!m.type.startsWith("image")))).sort((a,b)=>a.t-b.t);
+    const bk=o.bookings?jBk(d.id).filter(b=>b.status!=="cancelled"):[];const spend=o.expenses?dayTotal(d.id):0;
+    const lks=o.links?jLk(d.id).filter(l=>safeUrl(l.url)):[];
+    const has=nt.length||md.length||bk.length||spend||lks.length;if(!has&&!o.plan)continue;
+    parts.push(`<div class="day${has?"":" plan"}" id="${d.id}" style="--pc:${ph.col}"><div class="card"><div class="dh"><span class="dn">Day ${i+1} · ${fmtDate(d.date,{weekday:"short",day:"numeric",month:"short"})}</span><h3>${esc(d.title)}</h3>
+     <div class="meta">🌙 ${esc(d.night)}${d.nightKey!=="blr"?` · ${nightAlt(d)}`:""}${bk.length?` · ${bk.map(b=>`${(BTYPES[b.type]||"").split(" ")[0]} ${esc(b.name||"")}${o.contacts&&(b.ref||b.phone)?` (${[b.ref&&"ref "+esc(b.ref),b.phone&&esc(b.phone)].filter(Boolean).join(", ")})`:""}`).join(" · ")}`:""}${spend?` · 💰 ${inr(spend)}`:""}</div></div>`);
+    nt.forEach(n=>parts.push(`<div class="note">${esc(n.text)}</div>`));
+    if(md.length){parts.push(`<div class="grid">`);
+      for(const m of md){st.textContent=`Adding photos & videos… ${++done} of ${totalMedia}`;
+        if(m.type.startsWith("image")){let b=null;try{b=await scaleImage(m.blob,sz,.82)}catch(e){b=m.thumb}if(!b)continue;
+          parts.push(`<figure><img loading="lazy" alt="${esc(m.caption||"")}" data-c="${esc(m.caption||"")}" src="`,await blobToDataURL(b),`">${m.caption?`<figcaption>${esc(m.caption)}</figcaption>`:""}</figure>`)}
+        else{parts.push(`<figure><video controls playsinline preload="metadata"${m.thumb?` poster="${await blobToDataURL(m.thumb)}"`:""} src="`,await blobToDataURL(m.blob),`"></video>${m.caption?`<figcaption>${esc(m.caption)}</figcaption>`:""}</figure>`)}}
+      parts.push(`</div>`)}
+    if(lks.length)parts.push(`<div class="links">${lks.map(l=>linkCard(l,false)).join("")}</div>`);
+    parts.push(`</div></div>`)}
+  parts.push(`<footer>Made with our Nepal trip planner · ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}</footer></div>
+<div id="lb"><button aria-label="Close">✕</button><img alt=""><p></p></div>
+<script>(function(){var lb=document.getElementById("lb"),im=lb.querySelector("img"),p=lb.querySelector("p");document.addEventListener("click",function(e){var t=e.target;if(t.tagName==="IMG"&&t.closest("figure")){im.src=t.src;p.textContent=t.getAttribute("data-c")||"";lb.className="on"}else if(lb.className==="on"&&(t===lb||t.tagName==="BUTTON"))lb.className=""});document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.className=""})})();<\/script></body></html>`);
+  const blob=new Blob(parts,{type:"text/html"});const fname=`nepal-trip-summary-${new Date().toISOString().slice(0,10)}.html`;
+  const url=URL.createObjectURL(blob);let file=null;try{file=new File([blob],fname,{type:"text/html"})}catch(e){}
+  const canShare=file&&navigator.canShare&&(()=>{try{return navigator.canShare({files:[file]})}catch(e){return false}})();
+  st.textContent=`Summary ready: ${fmtSize(blob.size)}.`;
+  out.innerHTML=`<div class="jact"><a class="btn pri" href="${url}" download="${fname}">Download summary</a>${canShare?'<button class="btn" id="sShare">Share…</button>':""}<a class="btn" href="${url}" target="_blank" rel="noopener">Preview</a></div>
+   <div class="small">${canShare?"Share sends the file straight to WhatsApp, Gmail, Drive and other apps. ":"Download it, then send the file from your Downloads folder over WhatsApp, email or Drive. "}It opens in any browser, works offline, and can be printed to PDF.${blob.size>25*1048576?" <b>It's larger than 25 MB, so for email choose small photos or leave out videos.</b>":""}</div>`;
+  if(canShare)$("#sShare").onclick=()=>navigator.share({files:[file],title:o.title,text:"Our Nepal trip summary"}).catch(()=>{});
+}
+
+// ---------------- trip passphrase: AES-256-GCM encryption for sync files & backups ----------------
+const ENC={salt:"nepal26-trip-v1",iter:310000,
+  async derive(pass){const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass.normalize("NFKC")),"PBKDF2",false,["deriveBits"]);
+    return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:new TextEncoder().encode(this.salt),iterations:this.iter},km,256))},
+  async code(raw){const h=new Uint8Array(await crypto.subtle.digest("SHA-256",new Uint8Array([...new TextEncoder().encode("kc:"),...raw])));
+    const x=[...h.slice(0,4)].map(b=>b.toString(16).padStart(2,"0")).join("").toUpperCase();return x.slice(0,4)+"-"+x.slice(4)},
+  aes(raw){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["encrypt","decrypt"])},
+  b64(u8){let s="";for(let i=0;i<u8.length;i+=32768)s+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));return btoa(s)},
+  unb64(s){const b=atob(s);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u},
+  stored(){const k=store.get("tripKey");return k&&k.raw?{raw:this.unb64(k.raw),kc:k.kc}:null},
+  async encryptBlob(blob,kind){const k=this.stored();if(!k)return blob;const iv=crypto.getRandomValues(new Uint8Array(12));
+    const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},await this.aes(k.raw),await blob.arrayBuffer()));
+    const durl=await blobToDataURL(new Blob([ct]));const data=durl.slice(durl.indexOf(",")+1);
+    return new Blob([`{"app":"nepal26-enc","v":1,"kind":${JSON.stringify(kind)},"kdf":"PBKDF2-SHA256","iter":${this.iter},"kc":${JSON.stringify(k.kc)},"iv":"${this.b64(iv)}","data":"`,data,`"}`],{type:"application/json"})},
+  async decryptObj(obj,raw){const ct=new Uint8Array(await (await fetch("data:application/octet-stream;base64,"+obj.data)).arrayBuffer());
+    const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:this.unb64(obj.iv)},await this.aes(raw),ct);return JSON.parse(new TextDecoder().decode(pt))}
+};
+async function setTripPassphrase(pass){const raw=await ENC.derive(pass);const kc=await ENC.code(raw);store.set("tripKey",{raw:ENC.b64(raw),kc,set:Date.now()});return kc}
+// Opens a parsed file object; if encrypted, decrypts with the stored key or asks for the passphrase inside `box`.
+function openMaybeEncrypted(obj,box){
+  if(obj.app!=="nepal26-enc")return Promise.resolve({data:obj,encrypted:false});
+  const k=ENC.stored();
+  const tryRaw=async raw=>{try{return await ENC.decryptObj(obj,raw)}catch(e){return null}};
+  return new Promise(async(resolve,reject)=>{
+    if(k&&k.kc===obj.kc){const d=await tryRaw(k.raw);if(d)return resolve({data:d,encrypted:true})}
+    box.innerHTML=`<div class="warn">🔒 This file is locked with a trip passphrase (key code ${esc(obj.kc||"?")}). ${k?`This phone uses a different passphrase (key code ${esc(k.kc)}).`:""} Enter the passphrase to open it.</div>
+      <div class="jact"><input type="password" id="ppIn" placeholder="Trip passphrase" autocomplete="off" style="flex:1;min-width:180px;font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">
+      <button class="btn pri" id="ppGo">Unlock</button><button class="btn" id="ppCancel">Cancel</button></div>
+      <label class="opt"><input type="checkbox" id="ppRemember" checked> use this passphrase on this phone from now on</label><div id="ppErr" class="small"></div>`;
+    const go=async()=>{const p=$("#ppIn").value;if(!p)return;$("#ppErr").textContent="Checking…";const raw=await ENC.derive(p);
+      if(await ENC.code(raw)!==obj.kc){$("#ppErr").textContent="Wrong passphrase. The key code doesn't match.";return}
+      const d=await tryRaw(raw);if(!d){$("#ppErr").textContent="Couldn't decrypt. The file may be damaged.";return}
+      if($("#ppRemember").checked)store.set("tripKey",{raw:ENC.b64(raw),kc:obj.kc,set:Date.now()});
+      box.innerHTML="";resolve({data:d,encrypted:true})};
+    $("#ppGo").onclick=go;$("#ppIn").onkeydown=e=>{if(e.key==="Enter")go()};$("#ppCancel").onclick=()=>{box.innerHTML="";reject(new Error("cancelled"))};$("#ppIn").focus()})}
+function passphraseBlock(){const k=ENC.stored();
+  const inputs=`<div class="g2"><input type="password" id="pp1" placeholder="Passphrase" autocomplete="new-password"><input type="password" id="pp2" placeholder="Repeat passphrase" autocomplete="new-password"></div>`;
+  return k?`<div><b>🔒 On</b> · key code <b class="kc">${esc(k.kc)}</b></div><div class="small">The other phone must show the <b>same key code</b>. Sync files and backups made on this phone are encrypted (AES-256), so the copies on Google Drive can't be read without the passphrase.</div>
+     <details class="blk" style="margin-top:6px"><summary style="font-size:12px">Change or turn off</summary><div class="ppform">${inputs}<div class="jact"><button class="btn" id="ppSet">Change passphrase</button><button class="btn" id="ppOff">Turn off encryption</button></div></div></details><div id="ppMsg" class="small"></div>`
+   :`<div><b>Off</b>: sync files and backups are readable by anyone who gets hold of them, for example someone with access to the Drive folder.</div>
+     <div class="ppform">${inputs}<div class="jact"><button class="btn pri" id="ppSet">Turn on encryption</button></div></div>
+     <div class="small">Use 4 or more random words, for example “yak-tea-moraine-sunrise”, and set the <b>same passphrase on both phones</b>. Tell it to your travel partner in person, not in the Drive folder. A forgotten passphrase can't be recovered; you'd set a new one on both phones (nothing stored on the phones is lost).</div><div id="ppMsg" class="small"></div>`}
+function bindPassphrase(after){const set=$("#ppSet");if(set)set.onclick=async()=>{const a=$("#pp1").value,b=$("#pp2").value;const m=$("#ppMsg");
+    if(a.length<10){m.textContent="Use at least 10 characters (4 words is ideal).";return}if(a!==b){m.textContent="The two entries don't match.";return}
+    m.textContent="Setting up…";const kc=await setTripPassphrase(a);after();const m2=$("#ppMsg");if(m2)m2.innerHTML=`Encryption is on. Key code <b>${kc}</b>: check that the other phone shows the same code.`};
+  const off=$("#ppOff");if(off)off.onclick=e=>{if(!confirmInline(e.target,"Tap again to turn off"))return;store.set("tripKey",null);after()}}
+
+// ---------------- two-device sync (file exchange, newest change wins) ----------------
+const U=o=>o.u||o.edited||o.added||o.t||0;
+function deviceInfo(){let d=store.get("device");if(!d){const ua=navigator.userAgent;d={id:"dev-"+uid(),name:/Android|iPhone|iPad|Mobile/i.test(ua)?(/iPhone/i.test(ua)?"iPhone":/iPad/i.test(ua)?"iPad":"Android phone"):"Laptop"};store.set("device",d)}return d}
+const peers=()=>store.get("peers")||{};
+const setPeer=(id,p)=>{const all=peers();all[id]=Object.assign(all[id]||{},p);store.set("peers",all)};
+const settingsPack=()=>({budget:store.get("budget")||0,rates:store.get("rates")||{},u:store.get("settingsU")||0});
+async function buildSyncFile(peerId,withMedia){
+  const me=deviceInfo();const peer=peerId?peers()[peerId]:null;const inv=peer&&peer.inv?new Map(peer.inv.map(x=>[x.id,x.u])):null;
+  const parts=[`{"app":"nepal26-sync","v":1,"from":${JSON.stringify(me)},"to":${JSON.stringify(peerId||null)},"created":${Date.now()},"items":${JSON.stringify(J.items)},"tombs":${JSON.stringify(store.get("tombs")||{})},"settings":${JSON.stringify(settingsPack())},"inv":${JSON.stringify(J.media.map(m=>({id:m.id,u:U(m)})))},"media":[`];
+  let n=0,bytes=0;const sent=[];
+  for(const m of J.media){const has=inv&&inv.has(m.id);let o=null;
+    if(has){if(U(m)>inv.get(m.id))o={id:m.id,day:m.day,caption:m.caption,u:U(m)}}
+    else if(withMedia){o={id:m.id,day:m.day,doc:m.doc,att:m.att,type:m.type,name:m.name,size:m.size,caption:m.caption,t:m.t,added:m.added,u:U(m),data:await blobToDataURL(m.blob),thumb:m.thumb?await blobToDataURL(m.thumb):null};bytes+=m.size||0}
+    if(o){parts.push((n?",":"")+JSON.stringify(o));n++;sent.push({id:m.id,u:U(m)})}}
+  parts.push("]}");
+  if(peerId&&peer){const merged=new Map((peer.inv||[]).map(x=>[x.id,x.u]));sent.forEach(x=>merged.set(x.id,x.u));setPeer(peerId,{inv:[...merged].map(([id,u])=>({id,u})),lastSent:Date.now()})}
+  return{blob:new Blob(parts,{type:"application/json"}),mediaCount:sent.length,mediaBytes:bytes}}
+async function removeLocal(s,id){await JDB.del(s,id);J[s]=J[s].filter(x=>x.id!==id)}
+async function mergeIn(data,onProgress){
+  const tombs=store.get("tombs")||{};const r={added:0,updated:0,deleted:0,media:0};
+  for(const[id,t]of Object.entries(data.tombs||{})){if(!tombs[id]||tombs[id].u<t.u)tombs[id]=t;
+    const loc=(t.s==="media"?J.media:J.items).find(x=>x.id===id);if(loc&&U(loc)<=t.u){await removeLocal(t.s,id);r.deleted++}}
+  store.set("tombs",tombs);
+  for(const it of data.items||[]){if(tombs[it.id]&&tombs[it.id].u>=U(it))continue;const loc=J.items.find(x=>x.id===it.id);
+    if(!loc){await jPut("items",it,true);r.added++}else if(U(it)>U(loc)){await jPut("items",it,true);r.updated++}}
+  const ml=data.media||[];
+  for(let i=0;i<ml.length;i++){const m=ml[i];if(onProgress)onProgress(i+1,ml.length);if(tombs[m.id]&&tombs[m.id].u>=U(m))continue;const loc=J.media.find(x=>x.id===m.id);
+    if(m.data){if(!loc||U(m)>U(loc)){const blob=await (await fetch(m.data)).blob();const thumb=m.thumb?await (await fetch(m.thumb)).blob():null;const o=Object.assign({},m,{blob,thumb});delete o.data;await jPut("media",o,true);r.media++}}
+    else if(loc&&U(m)>U(loc)){Object.assign(loc,{caption:m.caption,day:m.day||loc.day,u:U(m)});await jPut("media",loc,true);r.updated++}}
+  const s=data.settings;if(s&&(s.u||0)>(store.get("settingsU")||0)){store.set("budget",s.budget||0);store.set("rates",s.rates||{});store.set("settingsU",s.u)}
+  return r}
+
+function openSyncPage(){
+  const me=deviceInfo();const ps=Object.entries(peers());
+  $("#pbody").innerHTML=`<div class="ph"><div class="kicker">Toolkit</div><h2>Sync between devices</h2>
+   <div class="small">Keep both Android phones in step. ${GD.hosted()?"Connect Google Drive below and sync runs by itself while you are online.":"With the hosted version, Google Drive storage syncs automatically. In this local file, use manual sync: one phone saves a sync file to Drive and the other opens it."} Bookings, notes, expenses, photos, captions, deletions and your budget are all merged; when the same entry was edited on both phones, the newer edit wins. With no signal, use Quick Share (works phone to phone offline) instead of Drive.</div></div>
+   <div class="sec">
+   ${B("☁ Google Drive storage (automatic sync)",'<div id="drivePanel"></div>')}
+   ${B("Trip passphrase (access control)",passphraseBlock())}
+   ${B("This device",`<label class="opt col">Device name (shown on the other device)<input id="devName" value="${esc(me.name)}"></label>
+     ${ps.length?`<div class="small" style="margin-top:6px">Synced with: ${ps.map(([id,p])=>`<b>${esc(p.name||"device")}</b> (received ${p.lastRecv?ago(p.lastRecv):"never"}, sent ${p.lastSent?ago(p.lastSent):"never"})`).join(" · ")}</div>`:""}`)}
+   ${B("Manual sync · 1 · Send my changes",`<label class="opt col">Send to<select id="syncTo">${ps.map(([id,p])=>`<option value="${id}">${esc(p.name||"device")}</option>`).join("")}<option value="">A new device (send everything)</option></select></label>
+     <label class="opt"><input type="checkbox" id="syncMedia" checked> include photos & videos the other device doesn't have yet</label>
+     <div class="jact"><button class="btn pri" id="syncMake">Create sync file</button></div><div id="syncOut" class="small"></div>`)}
+   ${B("Manual sync · 2 · Receive changes",`<div class="small">Tap the button, then in the file chooser tap ☰ (or “Browse”) and choose <b>Drive</b> → <b>Nepal trip sync</b>. Pick the newest file from the other phone.</div>
+     <div class="jact"><label class="btn pri">Open sync file from Drive<input type="file" id="syncIn" accept=".json,.txt,application/json,text/plain" hidden></label></div><div id="syncRes" class="small"></div>`)}
+   ${B("How to sync with Google Drive",`<ol><li>Both phones: turn on the same <b>trip passphrase</b> (above) and check the key codes match.</li><li>Both phones: open this planner file in Chrome, signed in to the <b>same Google account</b> in the Drive app (or share one Drive folder between your two accounts).</li><li>Phone A: <b>Create sync file</b> → <b>Save to Google Drive…</b> → choose <b>Drive</b> in the share sheet → save into a folder called <b>Nepal trip sync</b> (create it the first time).</li><li>Phone B: <b>Open sync file from Drive</b> → pick that file. It merges in, then tap <b>Send my changes back</b> and save that file to the same Drive folder.</li><li>Phone A: open the reply from Drive. Both phones now match.</li></ol>
+     <div class="small">No signal on the trail? Drive will upload once you're back online. To sync right away offline, pick <b>Quick Share</b> in the share sheet instead. It sends phone to phone over Bluetooth or Wi-Fi Direct, and the file lands in Downloads.</div>
+     <div class="small">After the first sync, only photos and videos the other device is missing are sent, so later sync files stay small. Text is always sent in full; it's tiny.</div>`,ps.length>0)}
+   </div>`;
+  bindPassphrase(openSyncPage);renderDrivePanel();
+  const pick=$("#syncTo");if(store.get("lastPeer")&&peers()[store.get("lastPeer")])pick.value=store.get("lastPeer");
+  $("#devName").onchange=e=>{const d=deviceInfo();d.name=e.target.value.trim()||d.name;store.set("device",d)};
+  $("#syncMake").onclick=()=>makeAndShare(pick.value||null,$("#syncMedia").checked,$("#syncOut"));
+  $("#syncIn").onchange=e=>receiveSync(e.target.files[0]);
+}
+async function makeAndShare(peerId,withMedia,outEl){
+  outEl.textContent="Preparing…";const built=await buildSyncFile(peerId,withMedia);const{mediaCount,mediaBytes}=built;const lockK=ENC.stored();if(lockK)outEl.textContent="Encrypting…";const blob=await ENC.encryptBlob(built.blob,"sync");
+  const me=deviceInfo();const stamp=new Date().toISOString().slice(0,16).replace(/[-:T]/g,"");
+  const fname=`nepal-sync-from-${me.name.replace(/[^a-z0-9]+/gi,"-").toLowerCase()}-${stamp}.json`;
+  if(peerId)store.set("lastPeer",peerId);
+  let file=null,canShare=false;for(const type of ["application/json","text/plain"]){try{const f=new File([blob],type==="text/plain"?fname.replace(/\.json$/,".txt"):fname,{type});if(navigator.canShare&&navigator.canShare({files:[f]})){file=f;canShare=true;break}}catch(e){}}
+  const url=URL.createObjectURL(blob);
+  outEl.innerHTML=`${lockK?`🔒 Encrypted (key code ${esc(lockK.kc)}) · `:"⚠ Not encrypted · "}Sync file ready (${fmtSize(blob.size)}, ${J.items.length} entries, ${mediaCount} photos/videos${mediaBytes?` ≈ ${fmtSize(mediaBytes)}`:""}).
+   <div class="jact">${canShare?'<button class="btn pri" id="syncShare">Save to Google Drive…</button>':""}<a class="btn" href="${url}" download="${fname}">Download</a></div>
+   <div class="small">${canShare?"In the share sheet choose <b>Drive</b> and save it in the <b>Nepal trip sync</b> folder (or Quick Share to send it offline). ":"Upload the downloaded file to the <b>Nepal trip sync</b> folder in Google Drive. "}Then on the other phone tap <b>Open sync file from Drive</b>.</div>`;
+  if(canShare)$("#syncShare").onclick=()=>navigator.share({files:[file],title:"Nepal trip sync"}).catch(()=>{});
+}
+async function receiveSync(file){
+  const res=$("#syncRes");if(!file)return;
+  try{res.textContent="Reading…";const opened=await openMaybeEncrypted(JSON.parse(await file.text()),res);const data=opened.data;res.textContent="Merging…";
+    let r;
+    if(data.app==="nepal26-sync"){const me=deviceInfo();if(data.from&&data.from.id===me.id){res.textContent="That sync file was made on this device. Open it on the other device instead.";return}
+      r=await mergeIn(data,(i,n)=>res.textContent=`Merging photos & videos ${i} of ${n}…`);
+      setPeer(data.from.id,{name:data.from.name,inv:data.inv||[],lastRecv:Date.now()});store.set("lastPeer",data.from.id)}
+    else if(data.app==="nepal26-journal"){r=await mergeIn({items:data.items,media:data.media,tombs:{}},(i,n)=>res.textContent=`Restoring ${i} of ${n}…`)}
+    else throw new Error("This isn't a Nepal trip sync or backup file.");
+    buildTree();
+    const msg=`${opened.encrypted?"🔒 ":ENC.stored()?"⚠ That file wasn't encrypted. ":""}Done: ${r.added} new, ${r.updated} updated, ${r.deleted} deleted, ${r.media} photos, videos or tickets received.`;
+    if(data.app==="nepal26-sync"){
+      res.innerHTML=`${msg}<div class="jact"><button class="btn pri" id="syncBack">Send my changes back to ${esc(data.from.name)}</button></div><div id="syncBackOut" class="small"></div>`;
+      $("#syncBack").onclick=()=>makeAndShare(data.from.id,true,$("#syncBackOut"))}
+    else res.textContent=msg}
+  catch(e){if(e.message==="cancelled"){res.textContent="Cancelled.";return}res.textContent="Couldn't read that file: "+(e.message||e)}}
+
+// ---------------- nearby places from OpenStreetMap (Overpass), cached for offline ----------------
+const NEARBY={gkp:1500,sun:800,pkr:1500,tatopani:700,beni:900,jom:1000,marpha:700,kag:700,jhar:600,mukt:800,ghandruk:800,chh:700,lsin:500,bamboo:500,dovan:500,him:500,deur:500,mbc:600,abc:600,jhinu:600,thamel:900,pashu:700,boudha:700};
+const PCAT={food:"🍲 Food & cafés",stay:"🏨 Stays",money:"🏧 ATMs & money",health:"⚕️ Health",sights:"⛩ Sights",other:"🚌 Transport & other"};
+const PSYN={food:"restaurant food eat dining cafe coffee",stay:"hotel lodge guest house guesthouse teahouse stay room hostel",money:"atm cash money bank exchange",health:"hospital clinic health doctor medical pharmacy medicine chemist",sights:"sight viewpoint view temple monastery gompa stupa museum attraction worship hot spring",other:"bus station jeep fuel petrol police"};
+function poiCat(t){const a=t.amenity,tr=t.tourism;
+  if(/^(restaurant|cafe|fast_food|bar|pub|food_court)$/.test(a))return"food";
+  if(/^(hotel|guest_house|hostel|motel|alpine_hut|apartment)$/.test(tr))return"stay";
+  if(/^(atm|bank|bureau_de_change)$/.test(a))return"money";
+  if(/^(hospital|clinic|pharmacy|doctors|dentist)$/.test(a)||t.healthcare)return"health";
+  if(/^(viewpoint|attraction|museum)$/.test(tr)||a==="place_of_worship"||t.natural==="hot_spring"||t.historic)return"sights";
+  return"other"}
+function poiType(t){const v=t.amenity||t.tourism||(t.natural==="hot_spring"?"hot spring":"")||t.historic||t.healthcare||"place";let s=String(v).replace(/_/g," ");
+  if(t.amenity==="place_of_worship")s=(t.religion==="buddhist"?"Buddhist ":t.religion==="hindu"?"Hindu ":"")+"place of worship";if(t.cuisine)s+=` · ${t.cuisine.replace(/;/g,", ").replace(/_/g," ")}`;return s}
+async function fetchNearby(k){
+  const R=NEARBY[k]||600,p=PL[k];const A=`(around:${R},${p.lat},${p.lon})`;
+  const q=`[out:json][timeout:25];(nwr${A}[amenity~"^(restaurant|cafe|fast_food|bar|pub|atm|bank|bureau_de_change|hospital|clinic|pharmacy|doctors|police|fuel|bus_station|place_of_worship)$"];nwr${A}[tourism~"^(hotel|guest_house|hostel|motel|alpine_hut|viewpoint|attraction|museum)$"];nwr${A}[natural=hot_spring];);out center tags 300;`;
+  let j=null,err=null;for(const host of ["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter"]){try{j=await fetchJSON(host+"?data="+encodeURIComponent(q),30000);break}catch(e){err=e}}
+  if(!j)throw err||new Error("unavailable");
+  const list=(j.elements||[]).map(e=>{const t=e.tags||{};const lat=e.lat||(e.center&&e.center.lat),lon=e.lon||(e.center&&e.center.lon);if(!lat)return null;
+    const name=t["name:en"]||t.name||"";const cat=poiCat(t);if(!name&&cat!=="money"&&cat!=="health")return null;
+    return{id:e.type[0]+e.id,n:name||poiType(t).replace(/^./,c=>c.toUpperCase()),c:cat,ty:poiType(t),lat:+lat.toFixed(5),lon:+lon.toFixed(5),d:Math.round(hav([p.lat,p.lon],[lat,lon])*1000),
+      h:t.opening_hours||"",ph:t.phone||t["contact:phone"]||"",w:t.website||t["contact:website"]||""}}).filter(Boolean).sort((a,b)=>a.d-b.d);
+  const seen=new Set();const out=list.filter(x=>{const key=x.n+"|"+x.c;if(seen.has(key))return false;seen.add(key);return true}).slice(0,150);
+  const rec={k,t:Date.now(),list:out};store.set("poi."+k,rec);return rec}
+const getNearbyCached=k=>store.get("poi."+k);
+function dayNearbyKeys(d){const ks=[d.nightKey,d.alt2,d.focus,...d.segs.flatMap(s=>[s.p[0],s.p[s.p.length-1]])].filter(k=>k&&NEARBY[k]);return[...new Set(ks)]}
+let nearbySel={};
+async function renderNearby(d,autoFetch){
+  const box=$("#nearby");if(!box)return;const keys=dayNearbyKeys(d);if(!keys.length){box.innerHTML='<div class="small">No town stops on this day.</div>';return}
+  const k=nearbySel[d.id]&&keys.includes(nearbySel[d.id])?nearbySel[d.id]:keys[0];nearbySel[d.id]=k;
+  let rec=getNearbyCached(k);const chips=keys.length>1?`<div class="jact">${keys.map(x=>`<button class="btn${x===k?" pri":""}" data-nk="${x}">${esc(PL[x].n.split(" (")[0])}</button>`).join("")}</div>`:"";
+  if(!rec&&autoFetch&&online()){box.innerHTML=chips+`<div class="small">Loading places near ${esc(PL[k].n)} from OpenStreetMap…</div>`;bindNk(d);
+    try{rec=await fetchNearby(k)}catch(e){box.innerHTML=chips+`<div class="small">Couldn't load nearby places (${esc(e.message||e)}). Try again later.</div>`;bindNk(d);return}
+    if(selected!==d.id)return}
+  if(!rec){box.innerHTML=chips+`<div class="small">${online()?"":"Offline. "}Nearby places for ${esc(PL[k].n)} haven't been saved yet. ${online()?'<button class="btn" id="nbLoad">Load now</button>':"Press <b>Save for offline</b> next time you have signal."}</div>`;bindNk(d);const lb=$("#nbLoad");if(lb)lb.onclick=()=>renderNearby(d,true);return}
+  const by={};rec.list.forEach(p=>(by[p.c]=by[p.c]||[]).push(p));
+  box.innerHTML=chips+`<div class="small">${rec.list.length} places within ${(NEARBY[k]/1000).toFixed(1)} km of ${esc(PL[k].n)} · OpenStreetMap, saved ${ago(rec.t)}. Village coverage can be patchy, so ask locally too.</div>`+
+    Object.keys(PCAT).filter(c=>by[c]).map(c=>B(`${PCAT[c]} (${by[c].length})`,by[c].slice(0,40).map(p=>`<div class="poi" data-poi="${p.id}" data-pk="${k}"><div><b>${esc(p.n)}</b> <span class="small">${esc(p.ty)} · ${p.d<1000?p.d+" m":(p.d/1000).toFixed(1)+" km"}</span></div>
+      ${p.h||p.ph?`<div class="small">${p.h?"🕒 "+esc(p.h):""}${p.ph?` · 📞 <a href="tel:${esc(p.ph.replace(/[^+\d]/g,""))}">${esc(p.ph)}</a>`:""}</div>`:""}
+      <div class="small"><a href="#" data-showpoi="${p.id}" data-pk="${k}">Show on map</a> · <a href="geo:${p.lat},${p.lon}?q=${p.lat},${p.lon}(${encodeURIComponent(p.n)})">Open in map app</a></div></div>`).join(""),c==="food"||c==="stay")).join("");
+  bindNk(d);
+  if(map){const C={food:"#e07b39",stay:"#3f7fbf",money:"#2e9d6a",health:"#c2185b",sights:"#7b5ea7",other:"#777"};
+    map.extra=rec.list.map(p=>({t:"pt",ll:[p.lat,p.lon],r:3.5,fill:C[p.c],stroke:"#fff",label:"",minZ:14})).concat((map.extra||[]).filter(v=>v.focus));map.render()}
+}
+function bindNk(d){document.querySelectorAll("[data-nk]").forEach(b=>b.onclick=()=>{nearbySel[d.id]=b.dataset.nk;renderNearby(d,true)})}
+function focusPoi(p){if(!map)return;const C="#d81b60";map.extra=(map.extra||[]).filter(v=>!v.focus).concat([{t:"pt",ll:[p.lat,p.lon],r:7,fill:C,stroke:"#fff",label:p.n,tc:"#a0003c",focus:1}]);
+  map.c=[p.lat,p.lon];map.z=Math.min(16,map.maxZ());map.render();$("#map").scrollIntoView({behavior:"smooth",block:"center"})}
+$("#pbody").addEventListener("click",e=>{const a=e.target.closest("[data-showpoi]");if(!a)return;e.preventDefault();const rec=getNearbyCached(a.dataset.pk);const p=rec&&rec.list.find(x=>x.id===a.dataset.showpoi);if(p)focusPoi(p)});
+
+// ---------------- section-wise search ----------------
+const SECS={plan:"🗓 Plan",places:"📍 Places",nearby:"🍲 Nearby (restaurants, stays, ATMs…)",bookings:"🎫 Bookings & tickets",notes:"📝 Notes",expenses:"💰 Expenses",photos:"📷 Photos, videos & links",toolkit:"🧰 Toolkit"};
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const BSYN={bus:"bus coach ticket seat transport",stay:"hotel lodge guest house stay room accommodation",transport:"jeep bus taxi cab ticket transport",flight:"flight ticket air plane airline boarding",permit:"permit acap tims",activity:"activity ticket entry",other:""};
+function buildIndex(){const ix=[];const dayOf=k=>DAYS.find(d=>d.nightKey===k)||DAYS.find(d=>d.segs.some(s=>s.p.includes(k)))||DAYS.find(d=>d.focus===k);
+  DAYS.forEach((d,i)=>{const dl=`Day ${i+1} · ${fmtDate(d.date,{day:"numeric",month:"short"})}`;
+    ix.push({s:"plan",title:d.title,sub:`${dl} · night: ${d.night}`,hay:norm(d.title+" "+d.night+" "+d.date+" "+fmtDate(d.date,{day:"numeric",month:"long"})),go:{day:d.id}});
+    [["What to expect",d.expect],["Explore",d.explore],["Tips",d.tips]].forEach(([h,arr])=>arr.forEach(x=>ix.push({s:"plan",title:x,sub:`${dl} · ${h}`,hay:norm(x+" "+d.title),go:{day:d.id,find:x.slice(0,40)}})))});
+  Object.entries(PL).forEach(([k,p])=>{const d=dayOf(k);if(d)ix.push({s:"places",title:p.n,sub:`${p.e.toLocaleString("en-IN")} m · ${fmtDate(d.date,{day:"numeric",month:"short"})}: ${d.title}`,hay:norm(p.n+" "+k),go:{day:d.id,ll:[p.lat,p.lon],label:p.n}})});
+  PEAKS.forEach(p=>{const d=DAYS.find(x=>x.id==="d31");ix.push({s:"places",title:`${p.n} (peak)`,sub:`${p.e.toLocaleString("en-IN")} m`,hay:norm(p.n+" peak mountain himal"),go:{day:p.n==="Everest"?"overview":(p.n.startsWith("Dhaulagiri")||p.n.startsWith("Nilgiri")?"d21":d.id),ll:[p.lat,p.lon],label:p.n}})});
+  Object.keys(NEARBY).forEach(k=>{const rec=getNearbyCached(k);if(!rec)return;const d=dayOf(k);rec.list.forEach(p=>ix.push({s:"nearby",title:p.n,sub:`${PCAT[p.c]} · ${p.ty} · ${p.d<1000?p.d+" m":(p.d/1000).toFixed(1)+" km"} from ${PL[k].n}`,hay:norm(p.n+" "+p.ty+" "+PSYN[p.c]+" "+PL[k].n),go:{day:d?d.id:"overview",poi:p,pk:k}}))});
+  J.items.forEach(x=>{const d=DAYS.find(y=>y.id===x.day);const dl=d?fmtDate(d.date,{day:"numeric",month:"short"}):"";
+    if(x.kind==="booking")ix.push({s:"bookings",title:x.name||"(booking)",sub:`${BTYPES[x.type]||""} · ${BSTAT[x.status]||""}${x.ref?" · ref "+x.ref:""}${x.when?" · "+x.when:""} · ${dl}`,hay:norm([x.name,x.ref,x.phone,x.addr,x.notes,x.when,x.cost,x.amt,x.cur,jAt(x.id).map(m=>m.name).join(" "),BTYPES[x.type],BSYN[x.type],BSTAT[x.status],d&&d.title].join(" ")),go:{day:x.day,find:x.name}});
+    else if(x.kind==="note")ix.push({s:"notes",title:x.text.split("\n")[0].slice(0,90),sub:`${dl} · ${fmtTime(x.t)}`,hay:norm(x.text+" "+(d?d.title:"")),go:{day:x.day,find:x.text.slice(0,30)}});
+    else if(x.kind==="expense"){const cat=(ECAT[x.cat]||"").replace(/^\S+\s/,"");ix.push({s:"expenses",title:`${x.desc||cat} · ${money(x.amount,x.cur)}`,sub:`${dl} · ${cat}${x.mode?" · "+EMODE[x.mode]:""}${x.by?" · "+x.by:""}`,hay:norm([x.desc,cat,x.cat,x.amount,x.cur,EMODE[x.mode],x.by,d&&d.title,"expense spent cost paid"].join(" ")),go:{day:x.day,find:x.desc||cat}})}});
+  J.items.filter(x=>x.kind==="link").forEach(l=>{const d=DAYS.find(y=>y.id===l.day);const i=linkInfo(l.url);ix.push({s:"photos",title:`${i.icon} ${l.title||i.platform+" link"}`,sub:`${i.platform} link · ${d?fmtDate(d.date,{day:"numeric",month:"short"})+" · "+d.title:""}`,hay:norm([l.title,l.url,l.who,i.platform,"link video reel social media post",d&&d.title].join(" ")),go:{day:l.day,find:l.title||i.platform}})});
+  J.media.filter(m=>m.doc).forEach(m=>{const b=J.items.find(x=>x.id===m.att);const d=DAYS.find(y=>y.id===m.day);ix.push({s:"bookings",title:`📎 ${m.name||"Ticket"}`,sub:`${b?(BTYPES[b.type]||"")+" · "+(b.name||""):""}${d?" · "+fmtDate(d.date,{day:"numeric",month:"short"}):""}`,hay:norm([m.name,b&&b.name,b&&b.ref,b&&BTYPES[b.type],b&&BSYN[b.type],"ticket boarding pass pdf attachment voucher"].join(" ")),go:{doc:m.id}})});
+  J.media.filter(m=>!m.doc).forEach(m=>{const d=DAYS.find(y=>y.id===m.day);const list=jMd(m.day);ix.push({s:"photos",title:m.caption||m.name||"Photo",sub:`${d?fmtDate(d.date,{day:"numeric",month:"short"})+" · "+d.title:""}`,hay:norm([m.caption,m.name,d&&d.title,m.type.startsWith("video")?"video":"photo picture"].join(" ")),go:{day:m.day,photo:list.indexOf(m)}})});
+  Object.entries(STATIC).forEach(([id,s])=>{if(!s.h)return;const tmp=document.createElement("div");tmp.innerHTML=s.h;tmp.querySelectorAll("li").forEach(li=>{const t=li.textContent.trim();ix.push({s:"toolkit",title:t.slice(0,140),sub:s.t,hay:norm(t),go:{page:id,find:t.slice(0,40)}})})});
+  return ix}
+let SQ={q:"",sec:"all"};
+function hl(s,terms){let h=esc(s);terms.forEach(t=>{if(t.length<2)return;const re=new RegExp("("+t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig");h=h.replace(re,"<mark>$1</mark>")});return h}
+function runSearch(){
+  const box=$("#sres");const q=SQ.q.trim();if(!q){box.classList.remove("open");return}
+  const terms=norm(q).split(/\s+/).filter(Boolean);const ix=buildIndex();
+  const hits=ix.filter(x=>terms.every(t=>x.hay.includes(t))).map(x=>{const tn=norm(x.title);let sc=0;terms.forEach(t=>{if(tn.includes(t))sc+=3;if(tn.startsWith(t))sc+=2});return Object.assign({sc},x)}).sort((a,b)=>b.sc-a.sc);
+  const by={};hits.forEach(h=>(by[h.s]=by[h.s]||[]).push(h));
+  const chips=`<div class="schips"><button class="chipb${SQ.sec==="all"?" on":""}" data-sec="all">All ${hits.length}</button>${Object.keys(SECS).filter(s=>by[s]).map(s=>`<button class="chipb${SQ.sec===s?" on":""}" data-sec="${s}">${SECS[s].split(" (")[0]} ${by[s].length}</button>`).join("")}</div>`;
+  const secs=Object.keys(SECS).filter(s=>by[s]&&(SQ.sec==="all"||SQ.sec===s));
+  window.__hits=hits;
+  const noNearby=!Object.keys(NEARBY).some(k=>getNearbyCached(k));
+  box.innerHTML=chips+(hits.length?secs.map(s=>`<div class="sgrp"><div class="sgh">${SECS[s]}</div>${by[s].slice(0,SQ.sec==="all"?6:60).map(h=>`<button class="shit" data-hi="${hits.indexOf(h)}"><div>${hl(h.title,terms)}</div><div class="small">${hl(h.sub,terms)}</div></button>`).join("")}${SQ.sec==="all"&&by[s].length>6?`<button class="lnk" data-sec="${s}">Show all ${by[s].length} in ${SECS[s].split(" (")[0].replace(/^\S+\s/,"")} ›</button>`:""}</div>`).join("")
+    :`<div class="small" style="padding:10px">Nothing found for “${esc(q)}”.</div>`)+
+    (noNearby?`<div class="small" style="padding:6px 10px">Tip: restaurants, stays and ATMs near your stops become searchable once loaded. Open a day's “Nearby” section, or press <b>Save for offline</b>.</div>`:"");
+  box.classList.add("open")}
+function flashFind(txt){if(!txt)return;const n=norm(txt);const els=[...document.querySelectorAll("#pbody li,#pbody .jcard,#pbody .poi,#pbody td")];const el=els.find(e=>norm(e.textContent).includes(n));
+  if(!el)return;const det=el.closest("details");if(det)det.open=true;el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),2200)}
+async function goHit(h){const g=h.go;$("#sres").classList.remove("open");if(g.doc){openDoc(g.doc);return}
+  if(g.page){open(g.page);setTimeout(()=>flashFind(g.find),250);return}
+  open(g.day);
+  setTimeout(async()=>{if(g.find)flashFind(g.find);
+    if(g.ll&&map){map.extra=(map.extra||[]).filter(v=>!v.focus).concat([{t:"pt",ll:g.ll,r:7,fill:"#d81b60",stroke:"#fff",label:g.label,tc:"#a0003c",focus:1}]);map.c=g.ll;map.z=Math.min(13,map.maxZ());map.render();$("#map").scrollIntoView({behavior:"smooth",block:"center"})}
+    if(g.poi){const d=DAYS.find(x=>x.id===g.day);if(d){nearbySel[d.id]=g.pk;const det=document.querySelector("#nearbyWrap details");if(det)det.open=true;await renderNearby(d,false)}focusPoi(g.poi)}
+    if(g.photo!=null&&g.photo>=0){const d=DAYS.find(x=>x.id===g.day);if(d)openLightbox(d,g.photo)}},350)}
+(function(){const qi=$("#q"),box=$("#sres");let t=0;
+  qi.addEventListener("input",()=>{clearTimeout(t);t=setTimeout(()=>{SQ.q=qi.value;SQ.sec="all";runSearch()},120)});
+  qi.addEventListener("focus",()=>{if(qi.value.trim())runSearch()});
+  qi.addEventListener("keydown",e=>{if(e.key==="Escape"){qi.value="";SQ.q="";box.classList.remove("open");qi.blur()}if(e.key==="Enter"){const f=box.querySelector(".shit");if(f)f.click()}});
+  box.addEventListener("click",e=>{const c=e.target.closest("[data-sec]");if(c){SQ.sec=c.dataset.sec;runSearch();return}const h=e.target.closest("[data-hi]");if(h)goHit(window.__hits[+h.dataset.hi])});
+  document.addEventListener("click",e=>{if(!e.target.closest("#sres,#q"))box.classList.remove("open")});
+  document.addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement.tagName!=="INPUT"&&document.activeElement.tagName!=="TEXTAREA"){e.preventDefault();qi.focus()}});
+  $("#qx").onclick=()=>{qi.value="";SQ.q="";box.classList.remove("open");qi.focus()}})();
+
+// ---------------- Google Drive folder storage & automatic sync (active when the page is hosted on https) ----------------
+const DRIVE_CLIENT_ID=""; // ← optional: paste your Google OAuth Client ID here before hosting, or enter it on the Sync page
+const GD={token:null,exp:0,busy:false,timer:null,tick:null,status:"",RESUMABLE:5*1048576,
+  cfg(){return Object.assign({clientId:DRIVE_CLIENT_ID,folder:"Nepal trip planner",auto:true,media:true,connected:false},store.get("gdrive")||{})},
+  save(c){store.set("gdrive",Object.assign(this.cfg(),c))},
+  hosted(){return/^https?:$/.test(location.protocol)},
+  ok(){return!!this.token&&Date.now()<this.exp-60000},
+  loadGIS(){if(window.google&&google.accounts&&google.accounts.oauth2)return Promise.resolve();
+    return new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;s.onload=()=>res();s.onerror=()=>rej(new Error("Couldn't load Google sign-in (are you online?)"));document.head.appendChild(s)})},
+  async signIn(consent){const c=this.cfg();if(!c.clientId)throw new Error("Enter your Google Client ID first.");await this.loadGIS();
+    return new Promise((res,rej)=>{const tc=google.accounts.oauth2.initTokenClient({client_id:c.clientId,scope:"https://www.googleapis.com/auth/drive.file",
+      callback:r=>{if(r&&r.access_token){this.token=r.access_token;this.exp=Date.now()+(+r.expires_in||3600)*1000;res()}else rej(new Error((r&&r.error)||"Sign-in cancelled"))},
+      error_callback:e=>rej(new Error(e&&e.type==="popup_closed"?"Sign-in window was closed":"Sign-in failed"))});
+      tc.requestAccessToken({prompt:consent?"consent":""})})},
+  async api(url,opt={}){if(!this.ok())throw Object.assign(new Error("Not signed in"),{auth:true});
+    const r=await fetch(url,Object.assign({},opt,{headers:Object.assign({Authorization:"Bearer "+this.token},opt.headers||{})}));
+    if(r.status===401){this.token=null;throw Object.assign(new Error("Google sign-in expired"),{auth:true})}
+    if(!r.ok){let m="";try{m=(await r.json()).error.message}catch(e){}throw new Error(`Drive error ${r.status}${m?": "+m:""}`)}return r},
+  q(s){return s.replace(/\\/g,"\\\\").replace(/'/g,"\\'")},
+  async find(q){const r=await this.api("https://www.googleapis.com/drive/v3/files?spaces=drive&pageSize=1000&fields=files(id,name,modifiedTime,appProperties,size)&q="+encodeURIComponent(q+" and trashed=false"));return(await r.json()).files||[]},
+  async folder(name,parent,tag){const hits=await this.find(`mimeType='application/vnd.google-apps.folder' and name='${this.q(name)}'${parent?` and '${parent}' in parents`:""} and appProperties has { key='nepal26' and value='${tag}' }`);
+    if(hits.length)return hits[0].id;
+    const r=await this.api("https://www.googleapis.com/drive/v3/files?fields=id",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,mimeType:"application/vnd.google-apps.folder",parents:parent?[parent]:undefined,appProperties:{nepal26:tag}})});return(await r.json()).id},
+  async ensure(){const c=this.cfg();let root=c.folderId,media=c.mediaId;
+    if(root){try{const r=await this.api(`https://www.googleapis.com/drive/v3/files/${root}?fields=id,trashed,name`);const j=await r.json();if(j.trashed||j.name!==c.folder)root=null}catch(e){if(e.auth)throw e;root=null}}
+    if(!root){root=await this.folder(c.folder,null,"root");media=null}
+    if(!media)media=await this.folder("media",root,"media");
+    this.save({folderId:root,mediaId:media});return{root,media}},
+  async upload(meta,blob,id){
+    if(id){const r=await this.api(`https://www.googleapis.com/upload/drive/v3/files/${id}?uploadType=media&fields=id,modifiedTime`,{method:"PATCH",headers:{"Content-Type":blob.type||"application/octet-stream"},body:blob});return r.json()}
+    if(blob.size>this.RESUMABLE){const r=await this.api("https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,modifiedTime",{method:"POST",headers:{"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Type":blob.type||"application/octet-stream","X-Upload-Content-Length":String(blob.size)},body:JSON.stringify(meta)});
+      const loc=r.headers.get("Location");if(loc){const u=await fetch(loc,{method:"PUT",headers:{"Content-Type":blob.type||"application/octet-stream"},body:blob});if(!u.ok)throw new Error("Upload failed ("+u.status+")");return u.json()}}
+    const b="nepal26"+uid();const body=new Blob([`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: ${blob.type||"application/octet-stream"}\r\n\r\n`,blob,`\r\n--${b}--`]);
+    const r=await this.api("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,modifiedTime",{method:"POST",headers:{"Content-Type":"multipart/related; boundary="+b},body});return r.json()},
+  async download(id){return(await this.api(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`)).blob()},
+  async del(id){try{await this.api(`https://www.googleapis.com/drive/v3/files/${id}`,{method:"DELETE"})}catch(e){if(e.auth)throw e}},
+  setStatus(s){this.status=s;const c=$("#gdChip");if(c)c.textContent=s;const mb=$("#mSync");if(mb){mb.textContent=/Syncing|Download|Upload/.test(s)?"☁ ↻":"☁ !";mb.title=s}const st=$("#gdStat");if(st)st.textContent=s},
+  chip(){const c=$("#gdChip"),mb=$("#mSync");if(!c)return;const cf=this.cfg();if(!(this.hosted()&&cf.connected)){c.hidden=true;if(mb)mb.hidden=true;return}c.hidden=false;if(mb)mb.hidden=false;
+    if(this.busy)return;if(mb){mb.textContent=!online()?"☁ ⏸":!this.ok()||cf.pending?"☁ !":"☁ ✓";mb.title=!online()?"Offline: will sync later":!this.ok()?"Tap to sync with Google Drive":"Synced with Google Drive"}c.textContent=!online()?"☁ Offline: will sync later":!this.ok()?"☁ Tap to sync":cf.lastSync?`☁ Synced ${ago(cf.lastSync)}`:"☁ Sync now"},
+  touch(){if(this.busy)return;const c=this.cfg();if(!(this.hosted()&&c.connected&&c.auto))return;this.save({pending:true});clearTimeout(this.timer);this.timer=setTimeout(()=>this.auto(),15000);this.chip()},
+  auto(){if(this.ok()&&online()&&this.cfg().connected)this.sync(true).catch(()=>{});else this.chip()},
+  async tapSync(){try{if(!this.ok())await this.signIn(false);await this.sync(false)}catch(e){this.setStatus("☁ "+(e.message||e));setTimeout(()=>this.chip(),5000)}},
+  async sync(quiet,depth){depth=depth||0;if(this.busy)return;this.busy=true;const res={down:0,up:0,del:0,merged:null,skipped:0};
+    try{this.setStatus("☁ Syncing…");const{root,media}=await this.ensure();
+      const jfs=await this.find(`name='journal.json' and '${root}' in parents`);const jf=jfs[0];let remote={items:[],tombs:{},settings:null,media:[]};
+      if(jf){let obj=JSON.parse(await (await this.download(jf.id)).text());
+        if(obj.app==="nepal26-enc"){const box=$("#gdBox");if(!box&&quiet)throw new Error("Drive data is locked with a trip passphrase. Open the Sync page to unlock it.");obj=(await openMaybeEncrypted(obj,box||$("#pbody"))).data}
+        remote=obj}
+      res.merged=await mergeIn({items:remote.items||[],tombs:remote.tombs||{},settings:remote.settings,media:(remote.media||[]).filter(m=>J.media.some(x=>x.id===m.id)).map(m=>{const o=Object.assign({},m);delete o.f;delete o.th;delete o.enc;return o})});
+      const tombs=store.get("tombs")||{};const idx=new Map((remote.media||[]).map(m=>[m.id,m]));const k=ENC.stored();
+      if(this.cfg().media){const want=(remote.media||[]).filter(m=>!J.media.some(x=>x.id===m.id)&&!(tombs[m.id]&&tombs[m.id].u>=U(m)));
+        for(let i=0;i<want.length;i++){const m=want[i];this.setStatus(`☁ Downloading ${i+1}/${want.length}…`);
+          if(m.enc&&(!k||k.kc!==m.enc)){res.skipped++;continue}
+          let blob=await this.download(m.f);if(m.enc)blob=await ENC.decBytes(blob,k.raw);let thumb=null;if(m.th){try{thumb=await this.download(m.th);if(m.enc)thumb=await ENC.decBytes(thumb,k.raw)}catch(e){}}
+          const o=Object.assign({},m,{blob:new Blob([blob],{type:m.type}),thumb:thumb?new Blob([thumb],{type:"image/jpeg"}):null});delete o.f;delete o.th;delete o.enc;await jPut("media",o,true);res.down++}}
+      for(const m of J.media){const r=idx.get(m.id);if(r&&k&&r.enc!==k.kc){await this.del(r.f);if(r.th)await this.del(r.th);idx.delete(m.id)}} // re-upload encrypted after a passphrase is turned on or changed
+      const mine=J.media.filter(m=>!idx.has(m.id));
+      for(let i=0;i<mine.length;i++){const m=mine[i];this.setStatus(`☁ Uploading ${i+1}/${mine.length}…`);
+        const body=k?await ENC.encBytes(m.blob):m.blob;const f=await this.upload({name:m.id,parents:[media],appProperties:{nepal26:"media"}},k?new Blob([body],{type:"application/octet-stream"}):body);
+        let th=null;if(m.thumb){const tb=k?await ENC.encBytes(m.thumb):m.thumb;th=(await this.upload({name:m.id+".thumb",parents:[media],appProperties:{nepal26:"thumb"}},k?new Blob([tb],{type:"application/octet-stream"}):tb)).id}
+        idx.set(m.id,{id:m.id,day:m.day,doc:m.doc,att:m.att,type:m.type,name:m.name,size:m.size,caption:m.caption,t:m.t,added:m.added,u:U(m),f:f.id,th,enc:k?k.kc:null});res.up++}
+      for(const m of J.media){const r=idx.get(m.id);if(r&&U(m)>U(r))idx.set(m.id,Object.assign({},r,{caption:m.caption,day:m.day,u:U(m)}))}
+      for(const[id,t]of Object.entries(store.get("tombs")||{})){const r=idx.get(id);if(t.s==="media"&&r&&U(r)<=t.u){await this.del(r.f);if(r.th)await this.del(r.th);idx.delete(id);res.del++}}
+      if(jf&&depth<2){const cur=(await this.find(`name='journal.json' and '${root}' in parents`))[0];if(cur&&cur.modifiedTime!==jf.modifiedTime){this.busy=false;return this.sync(quiet,depth+1)}}
+      const out={app:"nepal26-drive",v:1,updated:Date.now(),by:deviceInfo(),items:J.items,tombs:store.get("tombs")||{},settings:settingsPack(),media:[...idx.values()]};
+      const blob=await ENC.encryptBlob(new Blob([JSON.stringify(out)],{type:"application/json"}),"drive");
+      await this.upload({name:"journal.json",parents:[root],mimeType:"application/json",appProperties:{nepal26:"journal"}},new Blob([blob],{type:"application/json"}),jf&&jf.id);
+      this.save({lastSync:Date.now(),pending:false,lastResult:res});
+      const changed=res.down||(res.merged&&(res.merged.added||res.merged.updated||res.merged.deleted));
+      if(changed){buildTree();const d=DAYS.find(x=>x.id===selected);if(d)renderJournal(d)}
+      this.busy=false;this.chip();if(selected==="sync")renderDrivePanel();return res}
+    catch(e){this.busy=false;if(e.message==="cancelled"){this.chip();return res}this.setStatus("☁ "+(e.message||e));setTimeout(()=>this.chip(),6000);if(!quiet)throw e;return res}}
+};
+// binary encryption for media stored on Drive
+ENC.encBytes=async function(blob){const k=this.stored();const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},await this.aes(k.raw),await blob.arrayBuffer()));return new Blob([new TextEncoder().encode("N26E1"),iv,ct])};
+ENC.decBytes=async function(blob,raw){const u=new Uint8Array(await blob.arrayBuffer());if(new TextDecoder().decode(u.slice(0,5))!=="N26E1")return blob;return new Blob([await crypto.subtle.decrypt({name:"AES-GCM",iv:u.slice(5,17)},await this.aes(raw),u.slice(17))])};
+
+function drivePanelHTML(){const c=GD.cfg();
+  if(!GD.hosted())return`<div class="warn">☁ Automatic Google Drive storage switches on once this planner is opened from a web address (for example GitHub Pages). Google doesn't allow sign-in from a file opened on the phone. Until then, use the manual Drive sync below; it works the same, just with a few taps.</div>
+    <div class="small">Setup takes about 15 minutes, once: host the planner files, create a free Google Client ID, then tap Connect here. The step-by-step guide is in the hosting kit's README.</div>`;
+  const lr=c.lastResult;
+  return`<div id="gdBox"></div>
+   ${c.connected?`<div><b>☁ Connected</b> · folder <b>${esc(c.folder)}</b> in your Google Drive</div><div class="small" id="gdStat">${GD.busy?esc(GD.status):c.lastSync?`Last synced ${ago(c.lastSync)}${lr?` · ↓${lr.down} ↑${lr.up}${lr.merged?` · ${lr.merged.added} new, ${lr.merged.updated} updated, ${lr.merged.deleted} deleted`:""}${lr.skipped?` · ${lr.skipped} locked files skipped (passphrase differs)`:""}`:""}`:"Not synced yet."}</div>
+     <div class="jact"><button class="btn pri" id="gdSync">Sync now</button><button class="btn" id="gdOff">Disconnect</button></div>
+     <label class="opt"><input type="checkbox" id="gdAuto"${c.auto?" checked":""}> Sync automatically while online (about 15 s after each change and every 10 min)</label>
+     <label class="opt"><input type="checkbox" id="gdMedia"${c.media?" checked":""}> Download photos, videos & tickets added on the other phone</label>
+     <div class="small">${ENC.stored()?`🔒 Everything stored on Drive is encrypted with your trip passphrase (key code ${esc(ENC.stored().kc)}).`:"⚠ Drive copies aren't encrypted. Turn on a trip passphrase below to lock them."} Sign-in lasts about an hour; after that, tap ☁ in the top bar to continue syncing.</div>`
+   :`<label class="opt col">Google OAuth Client ID<input id="gdCid" value="${esc(c.clientId||"")}" placeholder="1234…apps.googleusercontent.com" autocomplete="off"></label>
+     <label class="opt col">Drive folder name (same on both phones)<input id="gdFolder" value="${esc(c.folder)}"></label>
+     <div class="jact"><button class="btn pri" id="gdConnect">Connect Google Drive</button></div><div class="small" id="gdStat"></div>
+     <div class="small">Use the <b>same Google account on both phones</b>. The app only gets access to the files it creates (the “drive.file” permission); it can't see the rest of your Drive.</div>`}`}
+function renderDrivePanel(){const box=$("#drivePanel");if(!box)return;box.innerHTML=drivePanelHTML();const c=GD.cfg();
+  const cn=$("#gdConnect");if(cn)cn.onclick=async()=>{const cid=$("#gdCid").value.trim(),fo=$("#gdFolder").value.trim()||"Nepal trip planner";GD.save({clientId:cid,folder:fo});
+    try{$("#gdStat").textContent="Opening Google sign-in…";await GD.signIn(true);GD.save({connected:true});renderDrivePanel();await GD.sync(false);renderDrivePanel()}catch(e){const s=$("#gdStat");if(s)s.textContent=e.message||String(e)}};
+  const sy=$("#gdSync");if(sy)sy.onclick=async()=>{try{if(!GD.ok())await GD.signIn(false);await GD.sync(false)}catch(e){const s=$("#gdStat");if(s)s.textContent=e.message||String(e)}renderDrivePanel()};
+  const off=$("#gdOff");if(off)off.onclick=e=>{if(!confirmInline(e.target,"Tap again to disconnect"))return;try{if(GD.token&&window.google)google.accounts.oauth2.revoke(GD.token,()=>{})}catch(x){}GD.token=null;GD.save({connected:false});GD.chip();renderDrivePanel()};
+  const au=$("#gdAuto");if(au)au.onchange=()=>GD.save({auto:au.checked});const me=$("#gdMedia");if(me)me.onchange=()=>GD.save({media:me.checked})}
+(function(){if(!GD.hosted())return;
+  if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+  if(!document.querySelector('link[rel="manifest"]')){const l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest";document.head.appendChild(l)}
+  window.addEventListener("online",()=>{if(GD.cfg().pending)GD.auto();GD.chip()});window.addEventListener("offline",()=>GD.chip());
+  GD.tickTimer=setInterval(()=>{if(GD.cfg().connected&&GD.cfg().auto&&GD.ok()&&online())GD.sync(true).catch(()=>{});else GD.chip()},600000);
+  setInterval(()=>GD.chip(),30000)})();
+
+// ---------------- save for offline ----------------
+$("#offlineBtn").onclick=async()=>{
+  const b=$("#offlineBtn");if(!online()){b.textContent="Offline: try later";setTimeout(()=>b.textContent="Save for offline",2500);return}
+  b.disabled=true;let done=0;const jobs=[];
+  DAYS.forEach(d=>d.segs.forEach((s,i)=>{if(s.m!=="flight")jobs.push(()=>getRoute(d.id,i,s,true))}));
+  Object.keys(NEARBY).forEach(k=>jobs.push(async()=>{try{await fetchNearby(k)}catch(e){return{err:"nearby"}}await new Promise(r=>setTimeout(r,900))}));
+  const seenNow=new Set();DAYS.forEach(d=>d.wx.forEach(k=>{jobs.push(()=>wxLast(k,d.date,true));jobs.push(()=>wxForecast(k,d.date,true));if(!seenNow.has(k)){seenNow.add(k);jobs.push(()=>wxNow(k,true))}}));
+  let fails=0;for(const j of jobs){try{const r=await j();if(r&&r.err&&r.err!=="not fetched")fails++}catch(e){fails++}done++;b.textContent=`Saving… ${Math.round(done/jobs.length*100)}%`;await new Promise(r=>setTimeout(r,120))}
+  store.set("savedAt",Date.now());b.disabled=false;b.textContent=fails?`Saved (${fails} items missing)`:"Saved ✓";setTimeout(()=>b.textContent="Save for offline",4000);
+  if(selected)open(selected,true);
+};
+const THEMES=["auto","dark","light"],TLBL={auto:"Theme: Auto",dark:"Theme: Dark",light:"Theme: Light"};
+let themeMode=store.get("theme")||"auto";const mq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
+function applyTheme(){const dark=themeMode==="dark"||(themeMode==="auto"&&mq&&mq.matches);document.documentElement.dataset.theme=dark?"dark":"light";
+  $("#themeBtn").textContent=TLBL[themeMode];const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=dark?"#1a1f23":"#fffaf3";if(map)map.render()}
+$("#themeBtn").onclick=()=>{themeMode=THEMES[(THEMES.indexOf(themeMode)+1)%3];store.set("theme",themeMode);applyTheme()};
+if(mq&&mq.addEventListener)mq.addEventListener("change",()=>{if(themeMode==="auto")applyTheme()});
+applyTheme();
+function netUI(){const n=$("#net");n.textContent=online()?"online":"offline";n.className="net"+(online()?"":" off")}
+window.addEventListener("online",()=>{netUI();if(map)map.render()});window.addEventListener("offline",netUI);netUI();
+
+function headerVar(){document.documentElement.style.setProperty("--hh",(document.querySelector("header").offsetHeight+6)+"px")}
+window.addEventListener("resize",headerVar);
+function todayMark(){const now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Kathmandu"}));const iso=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+  const n=Math.ceil((new Date(DAYS[0].date+"T00:00:00")-new Date(iso+"T00:00:00"))/864e5);const cd=$("#countdown");
+  const td=DAYS.find(d=>d.date===iso);
+  if(n>0)cd.textContent=`· starts in ${n} day${n>1?"s":""}`;else if(td){cd.innerHTML=`· <a href="#${td.id}" style="color:var(--acc);font-weight:700">Today: Day ${DAYS.indexOf(td)+1} ›</a>`;const el=document.querySelector(`[data-go="${td.id}"]`);if(el)el.classList.add("today")}else cd.textContent="";}
+buildTree();todayMark();headerVar();GD.chip();$("#gdChip").onclick=()=>GD.tapSync();$("#mSync").onclick=()=>GD.tapSync();
+const start=location.hash.slice(1);open(start&&(DAYS.some(d=>d.id===start)||start==="overview"||STATIC[start])?start:"overview",true);
+if(isMobile()&&!start)closePanel();
+loadJournal().then(()=>{buildTree();const d=DAYS.find(x=>x.id===selected);if(d)renderJournal(d);else if(selected==="journal")openJournalPage();else if(selected==="tickets")openTicketsPage();else if(selected==="expenses")openExpensesPage();else if(selected==="summary")openSummaryPage()});
+})();
+
+</script>
+</body>
+</html>
